@@ -1,0 +1,1270 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>画法几何 · 8天零基础急救手册</title>
+<style>
+:root{--ink:#161616;--sub:#5c5c5c;--line:#d8d4cc;--bg:#fbf9f4;--acc:#b3261e;--acc2:#0b5f8a;--hl:#fff3c4;--ok:#2e6b30}
+*{box-sizing:border-box}
+body{margin:0;background:#e9e5dc;color:var(--ink);
+ font-family:"Songti SC","SimSun","Microsoft YaHei",serif;line-height:1.72;font-size:16px}
+.page{max-width:960px;margin:0 auto;background:var(--bg);padding:34px 42px 90px;
+ box-shadow:0 0 24px rgba(0,0,0,.12)}
+h1{font-size:30px;margin:0 0 4px;letter-spacing:1px}
+h2{font-size:23px;margin:46px 0 10px;padding:8px 0 8px 14px;border-left:6px solid var(--acc);
+ background:linear-gradient(90deg,#f0ece3,transparent)}
+h3{font-size:18.5px;margin:26px 0 8px;color:#1b1b1b;border-bottom:1px dotted var(--line);padding-bottom:4px}
+h4{font-size:16.5px;margin:18px 0 6px;color:var(--acc2)}
+p{margin:8px 0}
+ul,ol{margin:8px 0 8px 22px;padding:0}
+li{margin:4px 0}
+code{background:#eee9df;padding:1px 5px;border-radius:3px;font-family:Consolas,monospace;font-size:.92em}
+.lead{color:var(--sub);font-size:15px}
+.tag{display:inline-block;background:var(--acc);color:#fff;font-size:12px;padding:1px 7px;
+ border-radius:10px;margin-right:6px;vertical-align:2px;font-family:sans-serif}
+.tag.b{background:var(--acc2)}.tag.g{background:var(--ok)}
+.box{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 18px;margin:14px 0}
+.box.warn{border-left:5px solid var(--acc);background:#fff7f6}
+.box.key{border-left:5px solid var(--acc2);background:#f4f9fc}
+.box.tip{border-left:5px solid var(--ok);background:#f4faf3}
+figure{margin:18px 0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px;text-align:center}
+figure svg{width:100%;height:auto;max-width:760px}
+figcaption{font-size:13.5px;color:var(--sub);margin-top:6px;font-family:sans-serif}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14.6px;background:#fff}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:#efeae0;font-family:sans-serif;font-size:13.5px}
+td.c,th.c{text-align:center}
+.step{counter-reset:none;background:#fff;border:1px solid var(--line);border-left:4px solid var(--acc2);
+ border-radius:6px;padding:10px 14px;margin:10px 0}
+.step b{color:var(--acc2)}
+.big{font-size:19px;font-weight:700}
+mark{background:var(--hl);padding:0 2px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:720px){.grid{grid-template-columns:1fr}.page{padding:20px 16px 70px}h2{font-size:20px}}
+.hr{height:1px;background:var(--line);margin:30px 0}
+.chk{list-style:none;margin-left:0}
+.chk li:before{content:"□ ";color:var(--acc);font-weight:700}
+details{background:#fff;border:1px solid var(--line);border-radius:6px;padding:8px 14px;margin:10px 0}
+summary{cursor:pointer;font-weight:700;color:var(--acc2);font-family:sans-serif;font-size:14.5px}
+@media print{body{background:#fff}.page{box-shadow:none;max-width:none;padding:0}
+ h2{break-after:avoid}figure{break-inside:avoid}details{display:block}details>summary{list-style:none}}
+.cover{border:2px solid var(--ink);padding:22px 26px;margin-bottom:26px;background:#fff}
+.cover .t{font-size:34px;font-weight:700;letter-spacing:2px}
+.cover .s{color:var(--sub);margin-top:6px}
+.kv{font-family:sans-serif;font-size:14px;color:#333}
+.badge{display:inline-block;border:1px solid var(--ink);border-radius:4px;padding:0 6px;font-size:13px;margin-right:6px}
+</style></head><body><div class="page">
+
+<div class="cover">
+<div class="t">画法几何 · 8 天零基础急救</div>
+<div class="s">从"什么都不会"到"卷子能写满"——只学考的，只练画的。</div>
+<div class="kv" style="margin-top:12px">
+<span class="badge">D1–D8</span><span class="badge">每天 3.5 小时</span>
+<span class="badge">压缩版 1.5 小时</span><span class="badge">26 个题型</span><span class="badge">12 道自测</span>
+</div>
+</div>
+
+<div class="box warn">
+<p class="big">先说三句实话，这三句决定你 8 天后能不能过。</p>
+<ol>
+<li><b>画法几何不是"看懂"就行的科目，是"手会"才行的科目。</b>你能看懂我写的每一步，考试照样 0 分——因为考场上你要在 20 分钟内徒手把一个空间关系画准。所以本手册每一节都带"现在动手画"的指令，<mark>看到"✍"就必须拿笔</mark>。</li>
+<li><b>零基础 8 天不可能学完教材，但完全够学会考试的那 26 个题型。</b>期末卷子 90% 的分落在固定的十几类作图题上，题型是有限的、套路是死的。本手册只讲这些，一律不讲证明。</li>
+<li><b>你的敌人不是难度，是"没有反馈"。</b>画错了自己不知道，就会一直错。所以每天有"对答案"环节，每题给"检查点"——用圆规/直尺量一下就知道对不对，不需要老师。</li>
+</ol>
+</div>
+
+<h2>0. 你现在的处境，和这份手册怎么用</h2>
+
+<table>
+<tr><th style="width:26%">你的状态</th><th>对应做法</th></tr>
+<tr><td>完全没听过课 / 听了像天书</td><td>从第 1 章顺序读，每章读完立刻做该章末尾的"手绘 3 题"。不要跳。</td></tr>
+<tr><td>上过课，但一画就乱</td><td>直接读第 3 章（万能作图法）+ 第 6 章（换面法），这两章是全部题型的公共底座。</td></tr>
+<tr><td>只剩 3 天 / 1 天</td><td>跳到第 13 章"降级方案"，按表执行，放弃第 10、11 章（相贯、轴测）。</td></tr>
+</table>
+
+<div class="box key">
+<p><b>全书结构</b></p>
+<ul>
+<li>第 1 章：30 分钟开脑——投影到底在干什么（<b>必读，零基础的地基</b>）</li>
+<li>第 2 章：万能作图法——一套动作打天下（<b>必读，能省你 60% 的记忆量</b>）</li>
+<li>第 3–11 章：25 个题型（T1–T25），每个都是【长什么样】→【四步作图】→【怎么自查】→【错在哪】</li>
+<li>第 12 章：8 天逐时段日程表（含每天几点做什么、做几题、几分钟）</li>
+<li>第 13 章：考场流程 + 只剩 3 天/1 天的降级方案</li>
+<li>附录：12 道自测题（答案可折叠）、错题本模板、口播音频清单</li>
+</ul>
+</div>
+
+
+<h2>1. 30 分钟开脑：投影到底在干什么</h2>
+<p class="lead">这一章是全书的唯一地基。零基础的话，读完这章你会突然明白"这门课到底在画什么"。只花 30 分钟，但要动手。</p>
+
+<h3>1.1 一句话：画法几何 = 用"影子"还原"东西"</h3>
+<p>想象中午的太阳在你正上方，桌上放一个三角板。地上（或桌面上）会出现一块影子——这个影子就是<b>投影</b>。太阳光是平行光，并且垂直照下来，这种投影就叫<b>正投影</b>。画法几何全科，只用正投影。</p>
+
+<div class="box key">
+<p><b>核心矛盾（记住这句，全课都是它）：</b>三维的东西压成二维的图，信息会丢。比如一根竖着的铅笔，从正上方看是一个<b>点</b>，你完全不知道它有多长。所以必须<b>从几个不同方向各看一次</b>，把几次看到的结果拼起来，才算把信息补全。</p>
+</div>
+
+<h3>1.2 三个看的方向 = 三个投影面</h3>
+<p>工程上固定用三个互相垂直的平面，像房间的一个墙角：</p>
+<table>
+<tr><th class="c" style="width:16%">名称</th><th class="c" style="width:14%">记号</th><th>位置</th><th>相当于</th></tr>
+<tr><td class="c">正立投影面</td><td class="c"><b>V</b></td><td>物体后面那面墙</td><td>你正面看物体</td></tr>
+<tr><td class="c">水平投影面</td><td class="c"><b>H</b></td><td>物体下面的地板</td><td>你从上往下看（俯视）</td></tr>
+<tr><td class="c">侧立投影面</td><td class="c"><b>W</b></td><td>物体右边那面墙</td><td>你从左边往右看（侧视）</td></tr>
+</table>
+
+<figure class=""><svg viewBox="0 0 600 350" xmlns="http://www.w3.org/2000/svg" role="img"><polygon points="200.0,210.0 368.0,210.0 368.0,58.0 200.0,58.0" fill="#f6f2e9" stroke="#333" stroke-width="1.4" stroke-linejoin="round"/>
+<polygon points="200.0,210.0 368.0,210.0 442.0,268.0 274.0,268.0" fill="#eef2f6" stroke="#333" stroke-width="1.4" stroke-linejoin="round"/>
+<polygon points="200.0,210.0 274.0,268.0 274.0,116.0 200.0,58.0" fill="#f2f6ee" stroke="#333" stroke-width="1.4" stroke-linejoin="round"/>
+<line x1="341.2" y1="155.4" x2="304.2" y2="126.4" stroke="#111" stroke-width="1" stroke-linecap="round" stroke-dasharray="4 3"/>
+<line x1="341.2" y1="155.4" x2="341.2" y2="239.0" stroke="#111" stroke-width="1" stroke-linecap="round" stroke-dasharray="4 3"/>
+<line x1="341.2" y1="155.4" x2="237.0" y2="155.4" stroke="#111" stroke-width="1" stroke-linecap="round" stroke-dasharray="4 3"/>
+<circle cx="341.2" cy="155.4" r="3.4" fill="#111"/>
+<circle cx="304.2" cy="126.4" r="2.9" fill="#111"/>
+<circle cx="341.2" cy="239.0" r="2.9" fill="#111"/>
+<circle cx="237.0" cy="155.4" r="2.9" fill="#111"/>
+<text x="353.2" y="147.4" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="15" fill="#111" text-anchor="middle" font-weight="700">A</text>
+<text x="318.2" y="130.4" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="15" fill="#111" text-anchor="start">a′</text>
+<text x="355.2" y="243.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="15" fill="#111" text-anchor="start">a</text>
+<text x="223.0" y="147.4" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="15" fill="#111" text-anchor="end">a″</text>
+<text x="284.0" y="134.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="15" fill="#111" text-anchor="middle" font-weight="700">V 面</text>
+<text x="324.7" y="241.9" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="15" fill="#111" text-anchor="middle" font-weight="700">H 面</text>
+<text x="240.7" y="165.9" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="15" fill="#111" text-anchor="middle" font-weight="700">W 面</text>
+<line x1="200.0" y1="210.0" x2="342.0" y2="216.0" stroke="#111" stroke-width="1.2" stroke-linecap="round"/>
+<line x1="200.0" y1="210.0" x2="200.0" y2="36.0" stroke="#111" stroke-width="1.2" stroke-linecap="round"/>
+<line x1="200.0" y1="210.0" x2="284.0" y2="276.0" stroke="#111" stroke-width="1.2" stroke-linecap="round"/>
+<text x="380.0" y="222.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="14" fill="#111" text-anchor="middle" font-style="italic">X</text>
+<text x="186.0" y="42.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="14" fill="#111" text-anchor="middle" font-style="italic">Z</text>
+<text x="288.0" y="282.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="14" fill="#111" text-anchor="middle" font-style="italic">Y</text></svg><figcaption>图 1-1　三投影面体系：一个空间点 A 向三个面各投一次影，得到 a′、a、a″（斜二测示意，看懂关系即可，不必记画法）</figcaption></figure>
+
+<p>三个面上各留下一个"影子"，必须用不同的字母区分：</p>
+<ul>
+<li>空间点记作 <b>A</b>（大写）</li>
+<li>它在 V 面上的影子记作 <b>a′</b>（小写 + 一撇）</li>
+<li>在 H 面上的影子记作 <b>a</b>（小写，没撇）</li>
+<li>在 W 面上的影子记作 <b>a″</b>（小写 + 两撇）</li>
+</ul>
+<p><b>这套字母规矩是硬性的</b>：大写是空间点，小写是投影，一撇是 V 面，无撇是 H 面，两撇是 W 面。考试写错记号要扣分，而且自己会看晕。直线同理：<code>AB</code> 是空间直线，<code>ab</code> 是水平投影，<code>a′b′</code> 是正面投影，<code>a″b″</code> 是侧面投影。</p>
+
+<h3>1.3 把立体的墙"拆开摊平"——这就是你答题纸上画的东西</h3>
+<p>立体图没法在卷子上画（也没法量），所以要把它摊平：<b>V 面不动，H 面绕 X 轴向下翻 90°，W 面绕 Z 轴向右翻 90°</b>。翻完三个面就躺在同一张纸上，这个图叫<b>三面投影图</b>，也就是你考试要画的东西。</p>
+
+<p>摊平以后，布局是固定的（<b>位置摆错 = 图错</b>）：</p>
+<ul>
+<li><b>V 面投影（主视图）</b>在左上</li>
+<li><b>H 面投影（俯视图）</b>在左下，正好在主视图<b>正下方</b></li>
+<li><b>W 面投影（左视图）</b>在右上，正好在主视图<b>正右方</b></li>
+</ul>
+
+<figure class=""><svg viewBox="0 0 600 380" xmlns="http://www.w3.org/2000/svg" role="img"><polygon points="150.0,200.0 370.0,200.0 370.0,30.0 150.0,30.0" fill="#faf7f0" stroke="#333" stroke-width="1.4" stroke-linejoin="round"/>
+<polygon points="150.0,200.0 370.0,200.0 370.0,310.0 150.0,310.0" fill="#f4f7fa" stroke="#333" stroke-width="1.4" stroke-linejoin="round"/>
+<polygon points="370.0,200.0 480.0,200.0 480.0,30.0 370.0,30.0" fill="#f4f9f2" stroke="#333" stroke-width="1.4" stroke-linejoin="round"/>
+<text x="260.0" y="115.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="15" fill="#111" text-anchor="middle">V 面投影（主视图）</text>
+<text x="260.0" y="255.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="15" fill="#111" text-anchor="middle">H 面投影（俯视图）</text>
+<text x="425.0" y="115.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="14" fill="#111" text-anchor="middle">W 面投影</text>
+<text x="425.0" y="135.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="14" fill="#111" text-anchor="middle">（左视图）</text>
+<line x1="370.0" y1="200.0" x2="480.0" y2="310.0" stroke="#b3261e" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="6 4"/>
+<text x="474.0" y="302.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="13" fill="#b3261e" text-anchor="end">45°线</text>
+<circle cx="212.0" cy="104.0" r="2.9" fill="#111"/>
+<circle cx="212.0" cy="274.0" r="2.9" fill="#111"/>
+<circle cx="444.0" cy="104.0" r="2.9" fill="#111"/>
+<line x1="212.0" y1="104.0" x2="212.0" y2="274.0" stroke="#0b5f8a" stroke-width="1" stroke-linecap="round" stroke-dasharray="3 3"/>
+<line x1="212.0" y1="104.0" x2="444.0" y2="104.0" stroke="#0b5f8a" stroke-width="1" stroke-linecap="round" stroke-dasharray="3 3"/>
+<line x1="212.0" y1="274.0" x2="444.0" y2="274.0" stroke="#0b5f8a" stroke-width="1" stroke-linecap="round" stroke-dasharray="3 3"/>
+<line x1="444.0" y1="274.0" x2="444.0" y2="104.0" stroke="#0b5f8a" stroke-width="1" stroke-linecap="round" stroke-dasharray="3 3"/>
+<text x="204.0" y="96.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="14" fill="#111" text-anchor="end">a′</text>
+<text x="204.0" y="288.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="14" fill="#111" text-anchor="end">a</text>
+<text x="452.0" y="96.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="14" fill="#111" text-anchor="start">a″</text>
+<text x="260.0" y="20.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="13" fill="#0b5f8a" text-anchor="middle">长对正：主视图与俯视图左右对齐（x 相同）</text>
+<text x="154.0" y="115.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="13" fill="#0b5f8a" text-anchor="start">高平齐 ←</text>
+<text x="484.0" y="186.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="13" fill="#b3261e" text-anchor="start">宽相等</text>
+<line x1="150.0" y1="200.0" x2="500.0" y2="200.0" stroke="#111" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="150.0" y1="10.0" x2="150.0" y2="326.0" stroke="#111" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="370.0" y1="10.0" x2="370.0" y2="326.0" stroke="#888" stroke-width="1.0" stroke-linecap="round" stroke-dasharray="1 3"/>
+<text x="506.0" y="214.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="13" fill="#111" text-anchor="middle" font-style="italic">X</text>
+<text x="136.0" y="6.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="13" fill="#111" text-anchor="middle" font-style="italic">Z</text>
+<text x="136.0" y="324.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="13" fill="#111" text-anchor="middle" font-style="italic">Y</text></svg><figcaption>图 1-2　摊平后的三面投影图：位置关系 + 三等规律 + 45° 辅助线</figcaption></figure>
+
+<div class="box warn">
+<p><b>唯一必须背下来的三条（背不下来就别进考场）：</b></p>
+<ol>
+<li><b>长对正</b>：主视图和俯视图，左右（x）一样长——所以它们在竖直方向上对齐。</li>
+<li><b>高平齐</b>：主视图和左视图，上下（z）一样高——所以它们在水平方向上对齐。</li>
+<li><b>宽相等</b>：俯视图的"上下高度"（y，深度）＝ 左视图的"左右宽度"（y，深度）。</li>
+</ol>
+<p>口诀：<mark>长对正、高平齐、宽相等</mark>。画完任何图，先用这三条量一遍——这是你唯一的免费自检工具。</p>
+</div>
+
+<h3>1.4 45° 线是干什么的</h3>
+<p>"宽相等"这一条在纸上不好直接量：俯视图里的深度是竖着量的，左视图里的深度是横着量的，方向都不一样。所以课本教你画一条 <b>45° 斜线</b>：把俯视图里竖着的深度，先横着量到 45° 线上，再竖着抬上去，就变成左视图里横着的深度。</p>
+<p><b>怎么用（三步）：</b>①从俯视图某点向右画水平线，交 45° 线于一点；②从交点向上画竖直线；③与主视图某点向右引的水平线相交，交点就是左视图上的对应点。图 1-2 的蓝色虚线就是这个过程。</p>
+<p class="lead">45° 线的位置不是随便画的：它必须从 V 面右下角（也就是 X 轴与 W 面左边线的交点）发出，角度正好 45°，这样"横着量的长度 = 竖着量的长度"才成立。</p>
+
+<h3>1.5 一个点的完整作图（把它抄三遍）</h3>
+<p>已知空间点 A 到 W 面的距离 x=70、到 V 面的距离 y=45、到 H 面的距离 z=50，求三面投影。这个"距离"就是坐标，考试经常直接给坐标。</p>
+
+<figure class=""><svg viewBox="0 0 600 360" xmlns="http://www.w3.org/2000/svg" role="img"><polygon points="200.0,240.0 410.0,240.0 410.0,68.0 200.0,68.0" fill="#fffdf8" stroke="#666" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="200.0,240.0 410.0,240.0 410.0,336.0 200.0,336.0" fill="#f8fbfd" stroke="#666" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="410.0,240.0 506.0,240.0 506.0,68.0 410.0,68.0" fill="#f8fdf8" stroke="#666" stroke-width="1.2" stroke-linejoin="round"/>
+<circle cx="270.0" cy="190.0" r="3.2" fill="#111"/>
+<circle cx="270.0" cy="285.0" r="3.2" fill="#111"/>
+<circle cx="455.0" cy="190.0" r="3.2" fill="#111"/>
+<line x1="270.0" y1="190.0" x2="270.0" y2="285.0" stroke="#b3261e" stroke-width="1" stroke-linecap="round" stroke-dasharray="5 4"/>
+<line x1="270.0" y1="190.0" x2="455.0" y2="190.0" stroke="#b3261e" stroke-width="1" stroke-linecap="round" stroke-dasharray="5 4"/>
+<line x1="270.0" y1="285.0" x2="455.0" y2="285.0" stroke="#b3261e" stroke-width="1" stroke-linecap="round" stroke-dasharray="5 4"/>
+<line x1="455.0" y1="285.0" x2="455.0" y2="190.0" stroke="#b3261e" stroke-width="1" stroke-linecap="round" stroke-dasharray="5 4"/>
+<line x1="410.0" y1="240.0" x2="506.0" y2="336.0" stroke="#0b5f8a" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="6 4"/>
+<line x1="200.0" y1="240.0" x2="524.0" y2="240.0" stroke="#111" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="200.0" y1="50.0" x2="200.0" y2="348.0" stroke="#111" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="410.0" y1="50.0" x2="410.0" y2="348.0" stroke="#999" stroke-width="1.0" stroke-linecap="round" stroke-dasharray="1 3"/>
+<text x="279.0" y="181.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="15" fill="#111" text-anchor="start" font-weight="700">a′</text>
+<text x="279.0" y="300.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="15" fill="#111" text-anchor="start" font-weight="700">a</text>
+<text x="464.0" y="181.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="15" fill="#111" text-anchor="start" font-weight="700">a″</text>
+<line x1="270.0" y1="240.0" x2="270.0" y2="190.0" stroke="#888" stroke-width="0.8" stroke-linecap="round" stroke-dasharray="2 3"/>
+<text x="264.0" y="215.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="12.5" fill="#555" text-anchor="end">z=50</text>
+<text x="276.0" y="262.5" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="12.5" fill="#555" text-anchor="start">y=45</text>
+<line x1="270.0" y1="332.0" x2="270.0" y2="293.0" stroke="#888" stroke-width="0.8" stroke-linecap="round" stroke-dasharray="2 3"/>
+<text x="235.0" y="234.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="12.5" fill="#555" text-anchor="middle">x=70</text>
+<line x1="200.0" y1="344.0" x2="270.0" y2="344.0" stroke="#888" stroke-width="0.8" stroke-linecap="round" stroke-dasharray="2 3"/>
+<text x="208.0" y="60.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="13" fill="#111" text-anchor="start" font-style="italic">Z</text>
+<text x="528.0" y="234.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="13" fill="#111" text-anchor="start" font-style="italic">X</text>
+<text x="186.0" y="346.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="13" fill="#111" text-anchor="end" font-style="italic">Y</text>
+<text x="502.0" y="326.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="12.5" fill="#0b5f8a" text-anchor="end">45°</text></svg><figcaption>图 1-3　由坐标求点的三面投影：先定点 a′，再靠投影连线与 45° 线推出 a、a″，最后标距离</figcaption></figure>
+
+<div class="step">
+<p><b>作图四步（每一步都不能省）</b></p>
+<p><b>① 定点 a′</b>：在 V 面里，从 O 向右量 x=70、向上量 z=50，交点就是 a′。<span style="color:#666">（x 永远横着量，z 永远竖着量）</span></p>
+<p><b>② 向下引投影连线</b>：从 a′ 画竖直线穿过 X 轴，落到 H 区，在这条线上量 y=45（向下），得到 a。</p>
+<p><b>③ 借 45° 线得 a″</b>：从 a 向右画水平线交 45° 线，从交点向上画竖直线；再从 a′ 向右画水平线，两线交点就是 a″。</p>
+<p><b>④ 加粗 + 标注</b>：三个投影点用小圆点标出，写 a′、a、a″；投影连线用细实线或细虚线，<b>不擦但要细</b>。</p>
+</div>
+
+<div class="box tip">
+<p><b>自检（不用老师，30 秒做完）</b></p>
+<ul>
+<li>a′ 与 a 一定在同一条<b>竖直线</b>上（长对正）→ 拿直尺比一下。</li>
+<li>a′ 与 a″ 一定在同一条<b>水平线</b>上（高平齐）→ 比一下。</li>
+<li>a 到 X 轴的距离 ＝ a″ 到 Z 轴的距离（都是 y）→ 用圆规卡一下。</li>
+<li>点在哪个象限：A 在第一分角（x、y、z 全正），所以 a′ 在 X 轴<b>上方</b>、a 在 X 轴<b>下方</b>、a″ 在 Z 轴<b>右方</b>。位置反了就是算错了。</li>
+</ul>
+</div>
+
+<div class="box warn">
+<p><b>零基础最常犯的三个错（现在改，别带到考场上）</b></p>
+<ol>
+<li><b>a 画到 X 轴上方去了。</b>H 面是翻下来的，深度 y 是<b>向下</b>量的。记住："V 在上、H 在下、y 朝下"。</li>
+<li><b>a″ 画到 Z 轴左边去了。</b>W 面是向右翻的，y 是<b>向右</b>量的。</li>
+<li><b>作图线用粗线。</b>结果（投影点、答案线）粗，辅助线（投影连线、45° 线、作图辅助线）细。这个"粗细之分"在考试里是给分点。</li>
+</ol>
+</div>
+
+<h3>✍ 现在动手（20 分钟，不许只看）</h3>
+<p>拿一张 A4 白纸、一支 HB 铅笔、一把直尺、一个圆规。抄三遍图 1-3，每遍换一组坐标：</p>
+<table>
+<tr><th class="c">第几遍</th><th class="c">x</th><th class="c">y</th><th class="c">z</th><th>额外要求</th></tr>
+<tr><td class="c">第 1 遍</td><td class="c">70</td><td class="c">45</td><td class="c">50</td><td>照着图抄，抄完用自检四条量一遍</td></tr>
+<tr><td class="c">第 2 遍</td><td class="c">40</td><td class="c">75</td><td class="c">30</td><td>不看图，凭记忆画，画完再对照</td></tr>
+<tr><td class="c">第 3 遍</td><td class="c">95</td><td class="c">20</td><td class="c">85</td><td>限时 6 分钟，模拟考场</td></tr>
+</table>
+<p class="lead">画完这三遍，你已经能做期末卷的第一道小题了（通常 5–8 分，白送的分）。</p>
+
+
+<h2>2. 万能作图法：一套动作打天下</h2>
+<p class="lead">画法几何的题看着千变万化，其实只有 <b>6 个基本动作</b>。所有大题都是这 6 个动作的串联。你不需要记 100 个题型，只需要记这 6 个 + 一个判断流程。这一章是全书最值钱的地方。</p>
+
+<h3>2.1 全部题目只要 6 个动作</h3>
+<table>
+<tr><th class="c" style="width:8%">#</th><th style="width:26%">动作</th><th>什么时候用</th><th>典型问法</th></tr>
+<tr><td class="c">①</td><td><b>求实长</b></td><td>已知两投影，问真实长度或真实角度</td><td>"求 AB 的实长及与 H 面的倾角 α"</td></tr>
+<tr><td class="c">②</td><td><b>求交点</b></td><td>直线穿平面／直线穿立体</td><td>"求直线与平面的交点并判可见性"</td></tr>
+<tr><td class="c">③</td><td><b>求交线</b></td><td>平面与平面／平面与立体／立体与立体</td><td>"求两平面的交线"、"求截交线"</td></tr>
+<tr><td class="c">④</td><td><b>求垂直</b></td><td>作垂线、作垂直面</td><td>"过点 K 作平面的垂线"</td></tr>
+<tr><td class="c">⑤</td><td><b>求距离／角度</b></td><td>距离、夹角、"最短路径"</td><td>"求点 K 到平面的距离"</td></tr>
+<tr><td class="c">⑥</td><td><b>求表面点</b></td><td>立体表面取点、截交、相贯</td><td>"求作圆柱与圆柱的相贯线"</td></tr>
+</table>
+<p><b>关键认识：③④⑤⑥ 全都要靠 ① 和 ② 落地。</b>比如"求点 K 到平面的距离"，本质是"④作垂线 → ②求垂足 → ①求这段线段的实长"。学会拆解，题目就没了。</p>
+
+<h3>2.2 拿到题，20 秒内回答三个问题（三问识别法）</h3>
+<div class="box key">
+<p><b>第一问：结果是什么？</b>——是一个点？一条线？还是一个数值（实长/角度/距离）？先看清楚，别做完才发现要的是角度。</p>
+<p><b>第二问：图上哪里有"积聚性"？</b>——这是白送分的入口。三种积聚性必须一眼看出来：</p>
+<ul>
+<li>平面是<b>投影面垂直面</b>（如铅垂面、正垂面）→ 它的一个投影<b>积聚成一条斜线</b>，另一投影是类似形。</li>
+<li>直线是<b>投影面垂直线</b>（如铅垂线）→ 它的一个投影<b>积聚成一个点</b>。</li>
+<li>圆柱／圆锥的轴线垂直某投影面 → 圆柱面在该投影上<b>积聚成一个圆</b>。</li>
+</ul>
+<p><b>第三问：需不需要"换面"？</b>——如果要求的东西（实长、垂直、距离、真实角度）在原投影里<b>量不出来</b>，就必须换面或旋转。判断标准很简单：<mark>能不能在图上直接用尺子量到答案？能，就用积聚性法；不能，就换面。</mark></p>
+</div>
+
+<h3>2.3 五步落笔（考试时按这个顺序，一步不乱）</h3>
+<div class="step"><b>第 1 步　标已知</b>　把题目给的每个点、每条线，在<b>三个投影里全部</b>点出来、标上字母。漏标一个投影 = 后面全错。这一步慢一点，30 秒。</div>
+<div class="step"><b>第 2 步　找特殊</b>　扫一眼有没有积聚性、有没有投影面平行线（水平线/正平线/侧平线）、有没有对称中心。找到就写在小纸角上："有铅垂面，用积聚性"。</div>
+<div class="step"><b>第 3 步　选方法</b>　四选一：<b>积聚性法</b>（有特殊位置）／<b>辅助平面法</b>（一般位置求交点）／<b>换面法</b>（求实长、垂直、距离）／<b>辅助球面法</b>（回转体相贯且轴线相交）。选错方法会卡死，卡住超过 3 分钟就换方法。</div>
+<div class="step"><b>第 4 步　先细后粗</b>　所有作图辅助线用<b>细实线</b>（铅笔轻画），最后把答案用<b>粗实线</b>描一遍。这个顺序不能反：先粗后细，纸上会一团黑，改不动。</div>
+<div class="step"><b>第 5 步　判可见 + 自检</b>　凡是求交点、交线、截交线，<b>必须判可见性</b>（可见画粗实线，不可见画虚线）。然后用三等规律 + "交点必须同时落在两个投影上"检查一遍。</div>
+
+<h3>2.4 线型规范（这是给分点，不是讲究）</h3>
+<table>
+<tr><th style="width:22%">线型</th><th style="width:20%">画法</th><th>用在哪</th></tr>
+<tr><td><b>粗实线</b></td><td>约 0.7 mm，铅笔稍重</td><td>物体的可见轮廓、题目要求的<b>结果</b>（交线、截交线、垂线、实长）</td></tr>
+<tr><td>细实线</td><td>约 0.25 mm，轻</td><td>作图辅助线、投影连线、45° 线、尺寸界线</td></tr>
+<tr><td>虚线</td><td>细，画 4 空 2</td><td>不可见轮廓、不可见部分的交线</td></tr>
+<tr><td>点画线</td><td>细，长画短点</td><td>轴线、对称中心线、圆的中心线</td></tr>
+</table>
+<div class="box warn">
+<p><b>阅卷老师的三个扣分点（每年都扣）</b></p>
+<ol>
+<li>结果线没加粗 → 看不清哪条是答案，扣 1–2 分。</li>
+<li>该判可见性没判（或判反）→ 扣 2–3 分。</li>
+<li>作图辅助线全擦掉了 → 老师看不出你的思路，过程分没了。<b>辅助线留着，别擦。</b></li>
+</ol>
+</div>
+
+<h3>2.5 零基础怎么"长出"空间想象力（3 个土办法，比看书有用）</h3>
+<div class="grid">
+<div class="box tip">
+<p><b>① 手指模型</b></p>
+<p>左手食指指向前方（Y），中指指向上方（Z），拇指指向右方（X）。这三个指尖就是三根轴，掌心就是原点。做题卡住时，把手摆成题目的样子，答案常常直接蹦出来。</p>
+</div>
+<div class="box tip">
+<p><b>② 实物替身</b></p>
+<p>橡皮当平面、铅笔当直线、笔帽当点。题目说"过 K 作平面的垂线"，你就把铅笔垂直扎在橡皮上，然后从正面、上面、侧面各看一眼——这三个"看"就是三个投影。</p>
+</div>
+<div class="box tip">
+<p><b>③ 机械检查代替想象</b></p>
+<p>想象力是练出来的，考场上等不及。用规则硬查：<b>投影连线必须垂直投影轴</b>；<b>三等规律必须成立</b>；<b>平行线的同名投影必平行</b>；<b>直角投影定理只对"一条边平行于投影面"的直角成立</b>。这四条能挡住 80% 的错误。</p>
+</div>
+</div>
+
+<div class="box key">
+<p class="big">这一章要背下来的只有两句话</p>
+<p>① 结果在图上<b>量得出来</b> → 用积聚性；量不出来 → 用换面法。</p>
+<p>② <b>先细后粗、必判可见、辅助线不擦。</b></p>
+</div>
+
+
+<h2>3. 点：一切的地基（题型 T1–T2）</h2>
+
+<h3><span class="tag">T1</span>由坐标（或距离）求点的三面投影</h3>
+<p><b>长什么样：</b>"已知点 A 距 V 面 15、距 H 面 20、距 W 面 25，求作 A 的三面投影。" 或直接给 <code>A(25, 15, 20)</code>。</p>
+<div class="box key">
+<p><b>三个距离对应三个坐标，别记混（这是第一个坎）：</b></p>
+<table style="margin:6px 0">
+<tr><th class="c">坐标</th><th class="c">含义</th><th class="c">量在图上</th><th>口诀</th></tr>
+<tr><td class="c">x</td><td>到 W 面的距离</td><td class="c">横着量（左右）</td><td rowspan="3" style="vertical-align:middle">x 横、y 斜后、z 竖</td></tr>
+<tr><td class="c">y</td><td>到 V 面的距离</td><td class="c">H 里向下量／W 里向右量</td></tr>
+<tr><td class="c">z</td><td>到 H 面的距离</td><td class="c">竖着量（上下）</td></tr>
+</table>
+</div>
+<p><b>四步作图：</b>①以 O 为原点，向右量 x、向上量 z 得 <b>a′</b>；②从 a′ 向下引垂线过 X 轴，量 y 得 <b>a</b>；③借 45° 线（或从 a′ 向右引水平线 + 从 a 向右引水平线交 45° 再上引）得 <b>a″</b>；④标注。</p>
+
+<h3><span class="tag">T2</span>判断两点的相对位置 + 重影点可见性</h3>
+<p><b>相对位置：</b>比较两点坐标，直接说"B 在 A 的左/右 x，前/后 y，上/下 z"。<b>左、右看 x；前、后看 y（y 大者在前）；上、下看 z。</b>三个字：<mark>左右看 x，前后看 y，上下看 z</mark>。</p>
+<p><b>重影点：</b>两点在某投影面上的投影<b>重合</b>，就叫该面上的重影点。这时要判"谁挡住谁"（可见性），规则是<b>离观察者近的那个可见</b>：</p>
+<table>
+<tr><th class="c" style="width:20%">在哪个面重影</th><th class="c" style="width:26%">哪个坐标相同</th><th>谁可见</th><th class="c">图上画法</th></tr>
+<tr><td class="c">H 面（俯视）</td><td class="c">x、y 相同</td><td><b>z 大</b>的在上，可见</td><td class="c">可见者实心点，不可见者加括号 (b)</td></tr>
+<tr><td class="c">V 面（正视）</td><td class="c">x、z 相同</td><td><b>y 大</b>的在前，可见</td><td class="c">同上</td></tr>
+<tr><td class="c">W 面（侧视）</td><td class="c">y、z 相同</td><td><b>x 小</b>的离观察者近，可见</td><td class="c">同上</td></tr>
+</table>
+<div class="box warn">
+<p><b>易错：</b>W 面是"从左边往右看"，所以 x 越<b>小</b>越靠近观察者。<b>三个面里只有 W 面这条是"取小"</b>，很多人在这里翻车。记法："H 取高、V 取前、W 取左"。</p>
+</div>
+<p><b>考场省时技巧：</b>这类题 3–5 分，别超过 4 分钟。画完立刻用三等规律扫一眼，位置不对就是算错了。</p>
+
+
+<h2>4. 直线：全卷最容易拿分的一章（题型 T3–T7）</h2>
+
+<h3><span class="tag">T3</span>认出直线的三种位置（选择题、填表题必考）</h3>
+<p>直线只有三种位置。判断方法：<b>看它平行于哪个投影面</b>。</p>
+<table>
+<tr><th style="width:17%">名称</th><th style="width:22%">三投影特征（一定要背）</th><th style="width:14%">实长在哪个投影</th><th>倾角</th></tr>
+<tr><td><b>一般位置直线</b></td><td>三个投影<b>都倾斜</b>于投影轴，且<b>都短于实长</b></td><td>没有，<b>三个都不反映实长</b></td><td>α、β、γ 全不反映</td></tr>
+<tr><td><b>水平线</b>（∥H）</td><td><code>ab</code> 倾斜＝实长；<code>a′b′ ∥ OX</code>；<code>a″b″ ∥ OY<sub>W</sub></code></td><td class="c"><code>ab</code></td><td class="c">反映 β、γ</td></tr>
+<tr><td><b>正平线</b>（∥V）</td><td><code>a′b′</code> 倾斜＝实长；<code>ab ∥ OX</code>；<code>a″b″ ∥ OZ</code></td><td class="c"><code>a′b′</code></td><td class="c">反映 α、γ</td></tr>
+<tr><td><b>侧平线</b>（∥W）</td><td><code>a″b″</code> 倾斜＝实长；<code>ab ∥ OY<sub>H</sub></code>；<code>a′b′ ∥ OZ</code></td><td class="c"><code>a″b″</code></td><td class="c">反映 α、β</td></tr>
+<tr><td><b>铅垂线</b>（⊥H）</td><td><code>ab</code> <b>积聚成一点</b>；<code>a′b′</code> 和 <code>a″b″</code> 都是<b>竖直线</b></td><td class="c">两个投影都是实长</td><td class="c">只反映 γ</td></tr>
+<tr><td><b>正垂线</b>（⊥V）</td><td><code>a′b′</code> <b>积聚成一点</b>；<code>ab</code> 和 <code>a″b″</code> 都是<b>水平线</b></td><td class="c">两个投影都是实长</td><td class="c">只反映 α</td></tr>
+<tr><td><b>侧垂线</b>（⊥W）</td><td><code>a″b″</code> <b>积聚成一点</b>；<code>ab</code> 和 <code>a′b′</code> 都是<b>水平线</b></td><td class="c">两个投影都是实长</td><td class="c">只反映 β</td></tr>
+</table>
+<div class="box key">
+<p><b>速记（30 秒记完这张表）</b></p>
+<p>① "平行线"：<mark>平行的那个面的投影倾斜且是实长，另外两个投影平行于轴</mark>。</p>
+<p>② "垂直线"：<mark>垂直的那个面的投影缩成一个点，另外两个投影是实长（且互相平行）</mark>。</p>
+<p>③ 倾角：<b>α 是与 H 面的角、β 是与 V 面的角、γ 是与 W 面的角</b>。水平线平行 H 面，所以它跟 H 面的角 α=0，只能反映 β、γ——<b>平行于谁，就不反映跟谁的角</b>。</p>
+</div>
+
+<h3><span class="tag">T4</span>直线上的点（定比性）</h3>
+<p><b>规则：</b>点若在直线上，则点的各投影必在直线的同名投影上，且<b>分割线段的比例不变</b>：</p>
+<p style="text-align:center;font-size:17px"><code>AC : CB = a′c′ : c′b′ = ac : cb = a″c″ : c″b″</code></p>
+<p><b>怎么用：</b>①先在某投影上按比例定出点（用直尺等分，或用相似三角形作平行线）；②再引投影连线到另一投影上。</p>
+<div class="box warn">
+<p><b>陷阱（年年考）：</b>如果直线是<b>侧平线</b>（平行 W 面），那么它的 <code>ab</code> 和 <code>a′b′</code> 都平行于轴，<b>不能用它们判断点是否在线上</b>——必须用 <code>a″b″</code> 或按比例验算。这类题标准问法是"判断点 K 是否在侧平线 AB 上"，答案往往是"看起来在，其实不在"。</p>
+</div>
+
+<h3><span class="tag">T5</span>直角三角形法：求实长和倾角（必考，8–12 分）</h3>
+<p><b>为什么需要它：</b>一般位置直线的三个投影都<b>比实长要短</b>，图上量不到真长度。要量到，就得"补"回丢掉的那一维。</p>
+<div class="box key">
+<p class="big">一句话原理</p>
+<p>把线段 AB 和一个投影（比如水平投影 ab）放在一起看：<b>ab 是斜边在水平面上的"投影"，实长是空间斜边，两者的差就是一个竖直的直角边 Δz</b>。所以：<b>以投影为一条直角边、以坐标差为另一条直角边，斜边就是实长。</b></p>
+<p style="text-align:center;font-size:16.5px">实长 = √( 投影长² + 坐标差² )　　　　 α = arctan( Δz / ab 长 )</p>
+</div>
+
+<figure class=""><svg viewBox="0 0 560 470" xmlns="http://www.w3.org/2000/svg" role="img"><line x1="140.0" y1="240.0" x2="430.0" y2="240.0" stroke="#111" stroke-width="1.4" stroke-linecap="round"/>
+<text x="436.0" y="245.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="14" fill="#111" text-anchor="start" font-style="italic">X</text>
+<line x1="120.0" y1="170.0" x2="120.0" y2="370.0" stroke="#aaa" stroke-width="1.0" stroke-linecap="round" stroke-dasharray="1 3"/>
+<line x1="206.0" y1="210.0" x2="206.0" y2="264.0" stroke="#888" stroke-width="0.9" stroke-linecap="round" stroke-dasharray="4 3"/>
+<line x1="326.0" y1="162.0" x2="326.0" y2="336.0" stroke="#888" stroke-width="0.9" stroke-linecap="round" stroke-dasharray="4 3"/>
+<line x1="206.0" y1="210.0" x2="326.0" y2="162.0" stroke="#111" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="#111"/>
+<line x1="206.0" y1="264.0" x2="326.0" y2="336.0" stroke="#111" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="#111"/>
+<circle cx="206.0" cy="210.0" r="2.9" fill="#111"/>
+<circle cx="326.0" cy="162.0" r="2.9" fill="#111"/>
+<circle cx="206.0" cy="264.0" r="2.9" fill="#111"/>
+<circle cx="326.0" cy="336.0" r="2.9" fill="#111"/>
+<text x="196.0" y="204.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="15" fill="#111" text-anchor="end" font-weight="700">a′</text>
+<text x="336.0" y="156.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="15" fill="#111" text-anchor="start" font-weight="700">b′</text>
+<text x="196.0" y="278.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="15" fill="#111" text-anchor="end" font-weight="700">a</text>
+<text x="336.0" y="350.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="15" fill="#111" text-anchor="start" font-weight="700">b</text>
+<text x="300.0" y="232.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="13" fill="#555" text-anchor="middle">H 面投影 ab（量得 140）</text>
+<text x="300.0" y="188.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="13" fill="#555" text-anchor="middle">V 面投影 a′b′</text>
+<line x1="326.0" y1="336.0" x2="301.3" y2="377.2" stroke="#b3261e" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="6 4"/>
+<line x1="206.0" y1="264.0" x2="301.3" y2="377.2" stroke="#111" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="#b3261e"/>
+<circle cx="301.3" cy="377.2" r="3.2" fill="#b3261e"/>
+<text x="287.3" y="393.2" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="14" fill="#b3261e" text-anchor="end" font-weight="700">B₀</text>
+<text x="325.7" y="352.6" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="12.5" fill="#b3261e" text-anchor="start">Δz=40</text>
+<text x="259.7" y="342.6" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="13.5" fill="#b3261e" text-anchor="start" font-weight="700">实长 148</text>
+<polyline points="314.9,329.3 308.2,340.5 319.3,347.1" fill="none" stroke="#b3261e" stroke-width="1.0" stroke-linejoin="round"/>
+<path d="M255.7,293.8 A58.0,58.0 0 0 1 243.4,308.4" fill="none" stroke="#b3261e" stroke-width="1.2"/>
+<text x="263.9" y="318.3" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="13" fill="#b3261e" text-anchor="middle" font-weight="700">α=18.9°</text></svg><figcaption>图 4-1　直角三角形法：以水平投影 ab 为直角边、Δz 为另一直角边，斜边即实长，斜边与 ab 的夹角即 α</figcaption></figure>
+
+<div class="step">
+<p><b>直角三角形法 · 五步（以求 α 为例）</b></p>
+<p><b>① 量水平投影</b>：把 <code>ab</code> 的长度量出来（本图 140）。</p>
+<p><b>② 求 Δz</b>：到 H 面距离之差 = z<sub>B</sub> − z<sub>A</sub>。图上就是 <code>a′</code> 与 <code>b′</code> 的高度差（本图 40）。<b>不用管正负，取绝对值。</b></p>
+<p><b>③ 作直角</b>：过 <code>b</code> 作 <code>ab</code> 的垂线，在上面量取 Δz，得 B₀。</p>
+<p><b>④ 连斜边</b>：<code>a</code> 到 B₀ 的连线就是<b>实长</b>。</p>
+<p><b>⑤ 标角</b>：<code>ab</code> 与 <code>aB₀</code> 的夹角就是 <b>α</b>（与 H 面的倾角）。</p>
+</div>
+<div class="box key">
+<p><b>四个组合，一张表记死（考试只考这四行）</b></p>
+<table style="margin:6px 0">
+<tr><th class="c">已知直角边</th><th class="c">另一条直角边</th><th class="c">斜边</th><th class="c">能标出的角</th></tr>
+<tr><td class="c">水平投影 <code>ab</code></td><td class="c">Δz</td><td class="c">实长</td><td class="c"><b>α</b>（与 H 面）</td></tr>
+<tr><td class="c">正面投影 <code>a′b′</code></td><td class="c">Δy</td><td class="c">实长</td><td class="c"><b>β</b>（与 V 面）</td></tr>
+<tr><td class="c">侧面投影 <code>a″b″</code></td><td class="c">Δx</td><td class="c">实长</td><td class="c"><b>γ</b>（与 W 面）</td></tr>
+</table>
+<p>记法：<b>"投影对面那个坐标差"</b>。求 α 用 H 投影，配的是"H 面不包含的那一维"，即 z。<b>求哪个角，就用不含这个角两个方向的那个投影。</b></p>
+</div>
+<div class="box tip">
+<p><b>自检（很重要）</b>：算出实长，它必须<b>比三个投影都长</b>。若算出来比某个投影短，说明你把 Δ 取错了（取成了同一条投影里的坐标差）。另外 <code>sin²α + sin²β + sin²γ = 1</code>，三个角可以互验。</p>
+</div>
+
+<h3><span class="tag">T6</span>两直线的相对位置（平行／相交／交叉）</h3>
+<table>
+<tr><th style="width:15%">关系</th><th style="width:40%">投影规律</th><th>考法</th></tr>
+<tr><td><b>平行</b></td><td>三组同名投影<b>都互相平行</b>（且长度成比例）</td><td>补画第二直线的投影；判断是否平行</td></tr>
+<tr><td><b>相交</b></td><td>三组同名投影都相交，且<b>交点符合点的投影规律</b>（交点在各投影中在同一条投影连线上）</td><td>求交点；判断是否相交</td></tr>
+<tr><td><b>交叉</b>（异面）</td><td>投影可能"看起来相交"，但<b>交点不符合点的规律</b>；重合处是<b>重影点</b>，要判可见性</td><td>判可见性（年年考）</td></tr>
+</table>
+<p><b>判断交叉的杀手锏：</b>把两个"交点"分别向上/向下引投影连线，如果<b>连不到同一点</b>，就是交叉。若其中一条是侧平线，必须补画 W 面投影再判。</p>
+
+<h3><span class="tag">T7</span>直角投影定理（判断题 + 作图题的钥匙）</h3>
+<div class="box key">
+<p class="big">定理（只背这一句）</p>
+<p>空间两直线<b>垂直</b>（相交或交叉都算），只要其中<b>有一条平行于某投影面</b>，那么它们<b>在该投影面上的投影仍然互相垂直</b>。反过来也成立（投影垂直 + 有一条平行该面 ⟹ 空间垂直）。</p>
+</div>
+
+<figure class=""><svg viewBox="0 0 520 500" xmlns="http://www.w3.org/2000/svg" role="img"><line x1="150.0" y1="300.0" x2="470.0" y2="300.0" stroke="#111" stroke-width="1.3" stroke-linecap="round"/>
+<text x="476.0" y="305.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="13" fill="#111" text-anchor="start" font-style="italic">X</text>
+<line x1="150.0" y1="275.0" x2="150.0" y2="470.0" stroke="#aaa" stroke-width="1.0" stroke-linecap="round" stroke-dasharray="1 3"/>
+<text x="150.0" y="288.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="12" fill="#666" text-anchor="end">O</text>
+<line x1="200.0" y1="320.0" x2="300.0" y2="350.0" stroke="#111" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="300.0" y1="350.0" x2="270.0" y2="450.0" stroke="#111" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="200.0" y1="270.0" x2="300.0" y2="270.0" stroke="#0b5f8a" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="300.0" y1="270.0" x2="270.0" y2="290.0" stroke="#0b5f8a" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="200.0" y1="320.0" x2="200.0" y2="270.0" stroke="#888" stroke-width="0.9" stroke-linecap="round" stroke-dasharray="4 3"/>
+<line x1="300.0" y1="350.0" x2="300.0" y2="270.0" stroke="#888" stroke-width="0.9" stroke-linecap="round" stroke-dasharray="4 3"/>
+<line x1="270.0" y1="450.0" x2="270.0" y2="290.0" stroke="#888" stroke-width="0.9" stroke-linecap="round" stroke-dasharray="4 3"/>
+<circle cx="200.0" cy="320.0" r="2.9" fill="#111"/>
+<circle cx="300.0" cy="350.0" r="2.9" fill="#111"/>
+<circle cx="270.0" cy="450.0" r="2.9" fill="#111"/>
+<text x="192.0" y="334.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="14" fill="#111" text-anchor="end" font-weight="700">a</text>
+<text x="308.0" y="364.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="14" fill="#111" text-anchor="start" font-weight="700">b</text>
+<text x="262.0" y="454.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="14" fill="#111" text-anchor="end" font-weight="700">c</text>
+<text x="192.0" y="264.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="14" fill="#0b5f8a" text-anchor="end" font-weight="700">a′</text>
+<text x="306.0" y="262.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="14" fill="#0b5f8a" text-anchor="start" font-weight="700">b′</text>
+<text x="276.0" y="302.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="14" fill="#0b5f8a" text-anchor="start" font-weight="700">c′</text>
+<polyline points="286.6,346.0 282.6,359.4 296.0,363.4" fill="none" stroke="#2e6b30" stroke-width="1.0" stroke-linejoin="round"/>
+<text x="390.0" y="405.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="14" fill="#2e6b30" text-anchor="start" font-weight="700">H 投影：ab ⊥ bc ✓</text>
+<text x="330.0" y="245.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="14" fill="#0b5f8a" text-anchor="start" font-weight="700">V 投影：a′b′ 与 b′c′ 不垂直 ✗</text>
+<text x="380.0" y="322.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="13" fill="#555" text-anchor="start">AB 是水平线（a′b′ ∥ OX）</text></svg><figcaption>图 4-2　直角投影定理：AB 是水平线，H 投影中 ab⊥bc 成立；但 V 投影中 a′b′ 与 b′c′ 并不垂直——垂直关系只在"平行于该投影面的那条线"所在的面才保持</figcaption></figure>
+
+<div class="box warn">
+<p><b>考场上怎么用（这一步最容易漏）：</b>凡是题目说"作垂线"、"过点作平面的法线"、"两直线垂直"，先问：<b>哪条线平行于哪个投影面？</b>找到了，就在那个投影面上把直角画出来，另一个投影再按投影规律补。找不到，就必须<b>先换面，把其中一条变成投影面平行线</b>。</p>
+</div>
+<div class="box tip">
+<p><b>反例要记住：</b>图 4-2 里 AB 明明是水平线，H 投影垂直，但 V 投影里看着就不垂直——<b>投影垂直 ≠ 空间垂直</b>，反过来也<b>不成立</b>。考试常出"图中两线投影垂直，是否空间垂直？"答案：<b>只有当其中一条平行于该投影面时才垂直。</b></p>
+</div>
+
+<h3>✍ 第 3–4 章手绘任务（40 分钟）</h3>
+<ul class="chk">
+<li>画图 4-1 一遍，用你自己给的坐标（A(40,10,15)、B(120,70,55)），算出实长和 α，跟图上对一下。</li>
+<li>默写"三种位置直线"表格：拿一张白纸，横着写 7 行，凭记忆填三投影特征，写完再看书。</li>
+<li>把图 4-2 抄一遍，然后自己在旁边画一条"正平线 + 一条一般位置线垂直相交"的图，验证 β 的情况。</li>
+<li>做练习题：给一条一般位置直线，分别用"水平投影 + Δz"和"正面投影 + Δy"求两次实长，两次结果必须相等——这是最好的自检。</li>
+</ul>
+
+
+<h2>5. 平面：把"面"当成"无数条线"（题型 T8–T10）</h2>
+
+<h3><span class="tag">T8</span>认出平面的三种位置</h3>
+<table>
+<tr><th style="width:18%">名称</th><th style="width:38%">投影特征</th><th>关键提醒</th></tr>
+<tr><td><b>一般位置平面</b></td><td>三个投影<b>都是类似形</b>（形状像但缩小了），<b>都不反映实形</b></td><td>没有任何积聚性，做题要辅助线/换面</td></tr>
+<tr><td><b>铅垂面</b>（⊥H）</td><td>H 投影<b>积聚成一条斜线</b>；V、W 投影是类似形</td><td>斜线与 OX 的夹角 = 该面与 V 面的倾角 β；与 OY 的夹角 = γ</td></tr>
+<tr><td><b>正垂面</b>（⊥V）</td><td>V 投影<b>积聚成一条斜线</b>；H、W 是类似形</td><td>斜线与 OX 夹角 = α；与 OZ 夹角 = γ</td></tr>
+<tr><td><b>侧垂面</b>（⊥W）</td><td>W 投影<b>积聚成一条斜线</b>；H、V 是类似形</td><td>斜线与 OY 夹角 = α；与 OZ 夹角 = β</td></tr>
+<tr><td><b>水平面</b>（∥H）</td><td>H 投影<b>反映实形</b>；V、W 投影<b>积聚成水平线</b></td><td>平行于谁，就在谁那里看到真形状</td></tr>
+<tr><td><b>正平面</b>（∥V）</td><td>V 投影<b>反映实形</b>；H、W 投影<b>积聚成水平线</b></td><td>H 中 ∥ OX，W 中 ∥ OZ</td></tr>
+<tr><td><b>侧平面</b>（∥W）</td><td>W 投影<b>反映实形</b>；H、V 投影<b>积聚成竖直线</b></td><td>H 中 ∥ OY，V 中 ∥ OZ</td></tr>
+</table>
+<div class="box key">
+<p><b>记忆结构（跟直线完全平行，所以只要记一套）</b></p>
+<p>① <b>垂直面</b>：投影<b>积聚成线</b>（线面互变——这是画法几何最美的地方：垂直线变成点，垂直面变成线）。</p>
+<p>② <b>平行面</b>：投影<b>反映实形</b>，另外两个投影积聚成线。</p>
+<p>③ <b>一般位置</b>：三个都是类似形，<b>既不积聚也不实形</b>。</p>
+</div>
+
+<h3><span class="tag">T9</span>平面内取点、取线（高频基础题，5–8 分）</h3>
+<div class="box key">
+<p><b>两条判据（只要这两条）</b></p>
+<p>① <b>直线在平面内</b>：直线过平面内的<b>两个点</b>；或过平面内<b>一点</b>且平行于平面内<b>另一条直线</b>。</p>
+<p>② <b>点在平面内</b>：点必在平面内的<b>某一条直线</b>上。</p>
+<p class="lead">所以"平面内取点"永远不是直接点上去，而是<b>先在平面内作一条辅助线，把点落在这条线上</b>。这是唯一的方法，没有捷径。</p>
+</div>
+
+<figure class=""><svg viewBox="0 0 560 470" xmlns="http://www.w3.org/2000/svg" role="img"><line x1="180.0" y1="430.0" x2="460.0" y2="430.0" stroke="#111" stroke-width="1.2" stroke-linecap="round"/>
+<line x1="180.0" y1="300.0" x2="180.0" y2="190.0" stroke="#111" stroke-width="1.2" stroke-linecap="round"/>
+<text x="465.0" y="435.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="12" fill="#111" text-anchor="start" font-style="italic">X</text>
+<polygon points="220.0,300.0 380.0,340.0 320.0,420.0" fill="none" stroke="#111" stroke-width="1.7" stroke-linejoin="round"/>
+<polygon points="220.0,190.0 380.0,150.0 320.0,260.0" fill="none" stroke="#111" stroke-width="1.7" stroke-linejoin="round"/>
+<circle cx="220.0" cy="300.0" r="2.9" fill="#111"/>
+<circle cx="380.0" cy="340.0" r="2.9" fill="#111"/>
+<circle cx="320.0" cy="420.0" r="2.9" fill="#111"/>
+<circle cx="220.0" cy="190.0" r="2.9" fill="#111"/>
+<circle cx="380.0" cy="150.0" r="2.9" fill="#111"/>
+<circle cx="320.0" cy="260.0" r="2.9" fill="#111"/>
+<text x="211.0" y="304.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="14" fill="#111" text-anchor="end">a</text>
+<text x="389.0" y="344.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="14" fill="#111" text-anchor="start">b</text>
+<text x="320.0" y="438.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="14" fill="#111" text-anchor="middle">c</text>
+<text x="211.0" y="184.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="14" fill="#111" text-anchor="end">a′</text>
+<text x="389.0" y="144.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="14" fill="#111" text-anchor="start">b′</text>
+<text x="330.0" y="262.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="14" fill="#111" text-anchor="start">c′</text>
+<line x1="247.8" y1="306.9" x2="325.1" y2="413.2" stroke="#b3261e" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="6 4"/>
+<line x1="247.8" y1="183.1" x2="325.1" y2="250.7" stroke="#b3261e" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="6 4"/>
+<line x1="247.8" y1="306.9" x2="247.8" y2="183.1" stroke="#888" stroke-width="0.9" stroke-linecap="round" stroke-dasharray="4 3"/>
+<line x1="325.1" y1="413.2" x2="325.1" y2="250.7" stroke="#888" stroke-width="0.9" stroke-linecap="round" stroke-dasharray="4 3"/>
+<line x1="290.0" y1="365.0" x2="290.0" y2="220.0" stroke="#2e6b30" stroke-width="1.1" stroke-linecap="round" stroke-dasharray="3 3"/>
+<circle cx="247.8" cy="306.9" r="2.6" fill="#b3261e"/>
+<circle cx="325.1" cy="413.2" r="2.6" fill="#b3261e"/>
+<circle cx="290.0" cy="365.0" r="3.2" fill="#2e6b30"/>
+<circle cx="290.0" cy="220.0" r="3.2" fill="#fff" stroke="#2e6b30" stroke-width="1.3"/>
+<text x="237.8" y="300.9" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="13" fill="#b3261e" text-anchor="end" font-weight="700">1</text>
+<text x="335.1" y="417.2" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="13" fill="#b3261e" text-anchor="start" font-weight="700">2</text>
+<text x="237.8" y="179.1" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="13" fill="#b3261e" text-anchor="end" font-weight="700">1′</text>
+<text x="335.1" y="254.7" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="13" fill="#b3261e" text-anchor="start" font-weight="700">2′</text>
+<text x="300.0" y="371.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="13" fill="#2e6b30" text-anchor="start" font-weight="700">k（已知）</text>
+<text x="300.0" y="212.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="13" fill="#2e6b30" text-anchor="start" font-weight="700">k′（求）</text>
+<text x="330.0" y="380.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="12.5" fill="#b3261e" text-anchor="start">辅助线 1–2</text></svg><figcaption>图 5-1　在 △ABC 内取点 K：过 k 任作辅助线 1–2（交 ab 于 1、交 bc 于 2），求出 1′、2′ 后连成 1′2′，k′ 必在 1′2′ 上且与 k 同一条投影连线上</figcaption></figure>
+
+<div class="step">
+<p><b>平面内取点 · 四步（图 5-1）</b></p>
+<p><b>① 定辅助线</b>：在已知投影（这里是 H）里，过 <code>k</code> 任作一条直线，与平面的两条边相交于 1、2。<b>选边时要挑"两边都有投影"的</b>，别选到积聚的点上。</p>
+<p><b>② 投影上去</b>：把 1、2 各自引投影连线到 V 面，落在对应的边 <code>a′b′</code>、<code>b′c′</code> 上，得 1′、2′。<b>这一步全靠"点在线上，投影必在线的投影上"。</b></p>
+<p><b>③ 连线</b>：连 1′2′，这就是辅助线的正面投影。</p>
+<p><b>④ 落点</b>：从 <code>k</code> 向上引竖直线，与 1′2′ 的交点就是 <code>k′</code>。</p>
+</div>
+
+<h3><span class="tag">T10</span>平面内的特殊位置直线（水平线、正平线）</h3>
+<p><b>为什么要会：</b>求平面内最大斜度线、求平面与平面的夹角、求距离，全都要先在平面内作一条水平线或正平线。</p>
+<div class="box key">
+<p><b>平面内水平线（∥H）的画法：</b>在 <b>V 投影</b>里画一条<b>平行于 OX 轴</b>的线，交平面两边于 1′、2′；再投影到 H 面得 1、2，连 12。这条 12 就是平面内的水平线，且<b>12 反映实长</b>。</p>
+<p><b>平面内正平线（∥V）的画法：</b>在 <b>H 投影</b>里画一条<b>平行于 OX 轴</b>的线，交两边于 1、2；投影到 V 面得 1′、2′，连 1′2′。</p>
+<p>记法：<mark>要作什么线，就先在"不含它的那个面"里画平行于轴的线。</mark>作水平线，先在 V 面画 ∥OX。</p>
+</div>
+<div class="box tip">
+<p><b>顺带一个高频小结论：</b>平面内对 H 面的<b>最大斜度线</b>，一定<b>垂直于平面内的水平线</b>。这条线常用来求平面对 H 面的倾角 α——先用直角三角形法求出最大斜度线的实长，再求角。遇到"求平面对投影面的倾角"的题，走这条路。</p>
+</div>
+
+
+<h2>6. 换面法：一张万能牌（题型 T11–T14）</h2>
+<p class="lead">这一章是整门课的<b>分水岭</b>。前面的题靠"看"就能做，从这里开始必须靠"方法"。好消息是：换面法的规则只有两条，套路只有四步，学会了能解掉 60% 的大题。</p>
+
+<h3>6.1 换面法在干什么</h3>
+<p>原投影里量不到真的长度、真的角度、真的距离——因为三个投影面都不平行于要量的东西。换面法就是：<b>把投影面换一个，换到"正好平行于要量的东西"的位置，让它在新投影里露出真面目。</b></p>
+<div class="box key">
+<p><b>两条铁律（违反任何一条，图就废了）</b></p>
+<ol>
+<li><b>新投影面必须垂直于一个"保留"的投影面。</b>换 V 时，新 V₁ 必须 ⊥ H；换 H 时，新 H₁ 必须 ⊥ V。<b>不能同时垂直于两个</b>，否则点的新投影没法靠投影规律确定。</li>
+<li><b>新投影面要平行于所求的元素。</b>要求直线实长 → 新面平行于这条线；要求平面实形 → 新面平行于这个平面。这是"为什么换"的唯一理由。</li>
+</ol>
+</div>
+
+<h3>6.2 点的换面规律（唯一需要死记的一条）</h3>
+<div class="box warn">
+<p class="big" style="text-align:center;margin:10px 0">新投影到新轴的距离 ＝ 被替换的旧投影到旧轴的距离</p>
+<p style="text-align:center">并且：<b>新投影与保留投影的连线，垂直于新轴。</b></p>
+<p class="lead">口诀：<b>"换掉的那个，距离搬过来；留下的那个，连线垂直新轴。"</b></p>
+</div>
+<p>举个例子：把 V 面换成 V₁（H 面保留）。那么 a 不动；a′ 被换掉，新投影 a₁′ 到新轴 O₁X₁ 的距离 = <b>原来的 a′ 到 OX 的距离（也就是 z）</b>；并且 a 与 a₁′ 的连线必须垂直于 O₁X₁。</p>
+
+<h3><span class="tag">T11</span>一次换面求一般位置直线的实长与倾角（最常考）</h3>
+
+<figure class=""><svg viewBox="0 0 560 480" xmlns="http://www.w3.org/2000/svg" role="img"><line x1="160.0" y1="250.0" x2="420.0" y2="250.0" stroke="#111" stroke-width="1.4" stroke-linecap="round"/>
+<text x="426.0" y="255.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="13" fill="#111" text-anchor="start" font-style="italic">X</text>
+<text x="150.0" y="254.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="12" fill="#666" text-anchor="end">O</text>
+<line x1="236.0" y1="220.0" x2="236.0" y2="274.0" stroke="#aaa" stroke-width="0.9" stroke-linecap="round" stroke-dasharray="4 3"/>
+<line x1="356.0" y1="172.0" x2="356.0" y2="346.0" stroke="#aaa" stroke-width="0.9" stroke-linecap="round" stroke-dasharray="4 3"/>
+<line x1="236.0" y1="220.0" x2="356.0" y2="172.0" stroke="#9a9a9a" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="5 3"/>
+<line x1="236.0" y1="274.0" x2="356.0" y2="346.0" stroke="#111" stroke-width="2.1" stroke-linecap="round"/>
+<circle cx="236.0" cy="220.0" r="2.4" fill="#9a9a9a"/>
+<circle cx="356.0" cy="172.0" r="2.4" fill="#9a9a9a"/>
+<circle cx="236.0" cy="274.0" r="2.9" fill="#111"/>
+<circle cx="356.0" cy="346.0" r="2.9" fill="#111"/>
+<text x="227.0" y="214.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="13.5" fill="#8a8a8a" text-anchor="end">a′</text>
+<text x="350.0" y="164.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="13.5" fill="#8a8a8a" text-anchor="end">b′</text>
+<text x="227.0" y="288.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="15" fill="#111" text-anchor="end" font-weight="700">a</text>
+<text x="365.0" y="358.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="15" fill="#111" text-anchor="start" font-weight="700">b</text>
+<line x1="170.0" y1="170.2" x2="427.2" y2="324.6" stroke="#b3261e" stroke-width="1.5" stroke-linecap="round"/>
+<text x="431.2" y="338.6" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="13" fill="#b3261e" text-anchor="start" font-weight="700">O₁X₁</text>
+<text x="367.2" y="368.6" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="12.5" fill="#b3261e" text-anchor="start">新轴 ∥ ab</text>
+<line x1="236.0" y1="274.0" x2="279.7" y2="201.1" stroke="#2e6b30" stroke-width="0.9" stroke-linecap="round" stroke-dasharray="4 3"/>
+<line x1="356.0" y1="346.0" x2="424.4" y2="232.0" stroke="#2e6b30" stroke-width="0.9" stroke-linecap="round" stroke-dasharray="4 3"/>
+<line x1="279.7" y1="201.1" x2="424.4" y2="232.0" stroke="#2e6b30" stroke-width="2.3" stroke-linecap="round"/>
+<circle cx="279.7" cy="201.1" r="3.2" fill="#2e6b30"/>
+<circle cx="424.4" cy="232.0" r="3.2" fill="#2e6b30"/>
+<text x="269.7" y="199.1" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="14" fill="#2e6b30" text-anchor="end" font-weight="700">a₁′</text>
+<text x="434.4" y="228.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="14" fill="#2e6b30" text-anchor="start" font-weight="700">b₁′</text>
+<text x="342.1" y="202.5" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="13.5" fill="#2e6b30" text-anchor="end" font-weight="700">实长</text>
+<path d="M330.6,212.0 A52.0,52.0 0 0 1 324.3,227.9" fill="none" stroke="#2e6b30" stroke-width="1.2"/>
+<text x="343.0" y="230.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="14" fill="#2e6b30" text-anchor="middle" font-weight="700">α</text>
+<polyline points="258.1,237.1 268.4,243.3 274.6,233.0" fill="none" stroke="#b3261e" stroke-width="1.0" stroke-linejoin="round"/>
+<text x="200.0" y="208.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="12.5" fill="#8a8a8a" text-anchor="start">旧 V 投影 a′b′（换面后作废，留作依据）</text></svg><figcaption>图 6-1　求 AB 实长与 α：保留 H 面，把 V 换成 V₁ 并使新轴 O₁X₁ ∥ ab。搬距离（a₁′ 到新轴 = a′ 到 OX）后，a₁′b₁′ 就是实长，与轴的夹角就是 α</figcaption></figure>
+
+<div class="step">
+<p><b>一次换面求实长 · 四步（背下来）</b></p>
+<p><b>① 定新轴</b>：在 H 投影里，画一条<b>与 ab 平行</b>的新轴 O₁X₁（位置任意，离 ab 留 40–60 mm 的空，方便画）。<span style="color:#666">要求 β 时反过来：保留 V，新轴 ∥ a′b′。</span></p>
+<p><b>② 搬距离</b>：量出 a′ 到 OX 的距离（＝z<sub>A</sub>），从 a 垂直于新轴量出去，得 a₁′；b 同样得 b₁′。</p>
+<p><b>③ 连线得实长</b>：a₁′b₁′ 就是实长。</p>
+<p><b>④ 标角</b>：a₁′b₁′ 与新轴的夹角就是 α（与 H 面的倾角）。</p>
+</div>
+<div class="box warn">
+<p><b>四个高频错误（我见过最多的）</b></p>
+<ol>
+<li><b>新轴画得不平行于 ab。</b>新轴的唯一作用就是"平行于所求元素"，不平行就等于白换。</li>
+<li><b>距离搬到同侧去了。</b>a₁′ 必须和 a 在<b>新轴的两侧</b>。搬到同侧，图就整体镜像了，实长对、角度全错。</li>
+<li><b>忘记连线要垂直新轴。</b>a 与 a₁′ 的连线必须垂直 O₁X₁，不垂直就说明距离搬错了方向。</li>
+<li><b>新轴画在 ab 和 a′b′ 之间。</b>会跟旧投影打成一团。新轴永远画在<b>保留投影那一侧的外面</b>（这里 H 在下面，新轴就画在下面）。</li>
+</ol>
+</div>
+
+<h3><span class="tag">T12</span>换面法的四种标准用法（一张表覆盖大半考卷）</h3>
+<table>
+<tr><th style="width:34%">题目要什么</th><th style="width:26%">换几次</th><th>具体怎么换</th></tr>
+<tr><td><b>直线实长 + α</b></td><td class="c">1 次</td><td>保留 H，新轴 ∥ ab</td></tr>
+<tr><td><b>直线实长 + β</b></td><td class="c">1 次</td><td>保留 V，新轴 ∥ a′b′</td></tr>
+<tr><td><b>点到直线的距离</b></td><td class="c">2 次</td><td>第一次把直线换成<b>平行线</b>（新轴 ∥ 投影），第二次换成<b>垂直线</b>（新轴 ⊥ 投影），此时直线积聚成点，距离直接量</td></tr>
+<tr><td><b>平面实形 / 平面与投影面的倾角</b></td><td class="c">2 次</td><td>第一次换成<b>垂直面</b>（新轴 ⊥ 平面内水平线的投影），第二次换成<b>平行面</b>（新轴 ∥ 积聚线）</td></tr>
+<tr><td><b>点到平面的距离</b></td><td class="c">1 次</td><td>把平面换成垂直面（新轴 ⊥ 平面内水平线），平面上积聚成线，距离直接量</td></tr>
+<tr><td><b>两平面的夹角</b></td><td class="c">2 次</td><td>先把<b>交线</b>换成垂直线（交线积聚成点），两平面都变成线，两线的夹角即所求</td></tr>
+<tr><td><b>两平行线的距离</b></td><td class="c">2 次</td><td>同"点到直线"，把线换成垂直线后直接量</td></tr>
+</table>
+<div class="box key">
+<p><b>二次换面的关键认识：</b>第二次换面时，<b>第一次的新轴就变成了"旧轴"</b>，规则完全一样（新投影到新新轴的距离 = 上一次投影到上次轴的距离），只是换轴的基准换了。<b>没有任何新规则。</b>这是很多人被吓住的地方——其实只是把同一个动作做两遍。</p>
+</div>
+
+<h3><span class="tag">T13</span>怎么"把平面换成垂直面"（判断新轴方向的诀窍）</h3>
+<p>要点：<b>新轴必须垂直于平面内某一条"平行于保留投影面"的直线的投影。</b>这句话听着绕，操作上只有一步：</p>
+<div class="step">
+<p><b>①</b> 先在平面内作一条<b>水平线</b>（在 V 投影里画 ∥OX，投影到 H 得 12）。</p>
+<p><b>②</b> 在 H 投影里，画新轴 O₁X₁ <b>垂直于</b>这条水平线的投影 12。</p>
+<p><b>③</b> 搬三个顶点的距离，得到新投影——此时平面<b>积聚成一条线</b>。</p>
+<p><b>④</b> 如果还要实形：再画一条新轴 O₂X₂ <b>平行于</b>这条积聚线，再搬一次距离，就得到平面实形。</p>
+</div>
+<div class="box tip">
+<p><b>一句话总括（贴在书桌上）：</b><br>
+<b>要平行 → 新轴 ∥ 投影；要垂直 → 新轴 ⊥ 投影；要积聚 → 新轴 ⊥ "面内平行线的投影"。</b></p>
+</div>
+
+<h3>✍ 第 5–6 章手绘任务（50 分钟，这是全书最重要的 50 分钟）</h3>
+<ul class="chk">
+<li>照图 6-1 抄两遍。第二遍换成 A(40,10,60)、B(120,70,20)，自己算实长和 α，画完用尺子量，误差超过 2 mm 就重画。</li>
+<li>把图 5-1 的辅助线换一条（不要用过 b 的那条），重新求一次 k′，看结果是否相同。<b>不同的辅助线必须得到同一个点</b>——这就是自检。</li>
+<li>默写"换面法四种标准用法"表，写不出来的那一行就是你的漏洞，回去补。</li>
+<li>做一道综合题：给一条一般位置直线，用<b>两种方法</b>求实长（直角三角形法 + 换面法），两个答案必须一致。</li>
+</ul>
+
+
+<h2>7. 相交：求交点与交线（题型 T14–T16）</h2>
+<p class="lead">"相交"这一块是大题常客，8–15 分。好消息：只要判断对"有没有积聚性"，一半的题 3 分钟能做完。</p>
+
+<h3><span class="tag">T14</span>直线与<b>特殊位置</b>平面求交点（送分题）</h3>
+<p><b>怎么认：</b>平面是铅垂面/正垂面/侧垂面/投影面平行面——它有一个投影<b>积聚成一条线</b>。</p>
+<div class="step">
+<p><b>①</b> 交点的那个投影，<b>必在平面的积聚线上</b>，也必在直线的同名投影上 → 两线交点就是它，<b>直接看出来</b>。</p>
+<p><b>②</b> 把这个点引投影连线到直线的另一投影上，得另一个投影。</p>
+<p><b>③</b> 判可见性：以交点为界，直线穿入平面的一侧被挡住，画虚线。</p>
+</div>
+<div class="box tip">
+<p><b>判可见性不用想空间</b>，用<b>重影点法</b>：在直线与平面轮廓线"看起来相交"的位置取一对重影点，比较谁离观察者近（H 面看 z 大小、V 面看 y 大小）。<b>谁近谁可见。</b>这个动作 30 秒，别省。</p>
+</div>
+
+<h3><span class="tag">T15</span>直线与<b>一般位置</b>平面求交点（辅助平面法，核心大题）</h3>
+<p><b>思路：</b>一般位置平面没有积聚性，直接看不出来。所以<b>给直线套一个"透明的辅助平面"，让这个辅助平面有积聚性</b>——辅助平面与已知平面的交线就能求出来，交线与直线的交点就是答案。</p>
+<div class="box key">
+<p><b>四步（图 7-1）</b></p>
+<p><b>① 作辅助面</b>：过直线 EF 作一个<b>铅垂面 Q</b>（垂直于 H）。在 H 投影里，Q 就积聚成直线 <code>ef</code> 本身——这是关键，不用另画。</p>
+<p><b>② 求交线</b>：Q 与 △ABC 的交线是 1–2。在 H 投影里，1 是 <code>ef</code> 与 <code>ab</code> 的交点，2 是 <code>ef</code> 与 <code>ac</code> 的交点；把它们投影到 V 面得 1′、2′，连成 1′2′。</p>
+<p><b>③ 求交点</b>：<code>1′2′</code> 与 <code>e′f′</code> 的交点就是 <code>k′</code>；从 k′ 引投影连线到 <code>ef</code> 上得 <code>k</code>。</p>
+<p><b>④ 判可见性</b>：以 k 为界，判断直线两端哪一段被平面挡住。</p>
+</div>
+
+<figure class=""><svg viewBox="0 0 570 470" xmlns="http://www.w3.org/2000/svg" role="img"><line x1="160.0" y1="250.0" x2="470.0" y2="250.0" stroke="#111" stroke-width="1.3" stroke-linecap="round"/>
+<text x="476.0" y="255.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="12" fill="#111" text-anchor="start" font-style="italic">X</text>
+<polygon points="210.0,300.0 390.0,330.0 310.0,430.0" fill="none" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="210.0,180.0 390.0,150.0 310.0,230.0" fill="none" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="180.0" y1="410.0" x2="420.0" y2="290.0" stroke="#111" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="180.0" y1="220.0" x2="420.0" y2="160.0" stroke="#111" stroke-width="1.9" stroke-linecap="round"/>
+<circle cx="210.0" cy="300.0" r="2.9" fill="#111"/>
+<circle cx="390.0" cy="330.0" r="2.9" fill="#111"/>
+<circle cx="310.0" cy="430.0" r="2.9" fill="#111"/>
+<text x="201.0" y="304.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="14" fill="#111" text-anchor="end">a</text>
+<text x="399.0" y="334.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="14" fill="#111" text-anchor="start">b</text>
+<text x="310.0" y="448.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="14" fill="#111" text-anchor="middle">c</text>
+<text x="201.0" y="174.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="14" fill="#111" text-anchor="end">a′</text>
+<text x="399.0" y="146.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="14" fill="#111" text-anchor="start">b′</text>
+<text x="320.0" y="232.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="14" fill="#111" text-anchor="start">c′</text>
+<circle cx="210.0" cy="180.0" r="2.9" fill="#111"/>
+<circle cx="390.0" cy="150.0" r="2.9" fill="#111"/>
+<circle cx="310.0" cy="230.0" r="2.9" fill="#111"/>
+<circle cx="180.0" cy="410.0" r="2.9" fill="#111"/>
+<circle cx="420.0" cy="290.0" r="2.9" fill="#111"/>
+<text x="170.0" y="416.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="14" fill="#111" text-anchor="end">e</text>
+<text x="430.0" y="296.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="14" fill="#111" text-anchor="start">f</text>
+<text x="170.0" y="214.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="14" fill="#111" text-anchor="end">e′</text>
+<text x="430.0" y="154.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="14" fill="#111" text-anchor="start">f′</text>
+<circle cx="180.0" cy="220.0" r="2.4" fill="#111"/>
+<circle cx="420.0" cy="160.0" r="2.4" fill="#111"/>
+<line x1="262.8" y1="206.4" x2="352.5" y2="156.2" stroke="#b3261e" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="6 4"/>
+<line x1="262.8" y1="368.6" x2="262.8" y2="206.4" stroke="#999" stroke-width="0.9" stroke-linecap="round" stroke-dasharray="4 3"/>
+<line x1="352.5" y1="323.8" x2="352.5" y2="156.2" stroke="#999" stroke-width="0.9" stroke-linecap="round" stroke-dasharray="4 3"/>
+<line x1="285.8" y1="357.1" x2="285.8" y2="193.6" stroke="#2e6b30" stroke-width="1.0" stroke-linecap="round" stroke-dasharray="3 3"/>
+<circle cx="262.8" cy="368.6" r="2.8" fill="#b3261e"/>
+<circle cx="352.5" cy="323.8" r="2.8" fill="#b3261e"/>
+<circle cx="262.8" cy="206.4" r="2.6" fill="#b3261e"/>
+<circle cx="352.5" cy="156.2" r="2.6" fill="#b3261e"/>
+<circle cx="285.8" cy="357.1" r="3.4" fill="#2e6b30"/>
+<circle cx="285.8" cy="193.6" r="3.4" fill="#2e6b30"/>
+<text x="254.8" y="386.6" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="13" fill="#b3261e" text-anchor="end" font-weight="700">1</text>
+<text x="356.5" y="313.8" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="13" fill="#b3261e" text-anchor="middle" font-weight="700">2</text>
+<text x="254.8" y="210.4" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="13" fill="#b3261e" text-anchor="end" font-weight="700">1′</text>
+<text x="354.5" y="146.2" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="13" fill="#b3261e" text-anchor="middle" font-weight="700">2′</text>
+<text x="297.8" y="361.1" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="14" fill="#2e6b30" text-anchor="start" font-weight="700">k</text>
+<text x="297.8" y="197.6" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="14" fill="#2e6b30" text-anchor="start" font-weight="700">k′</text>
+<text x="300.0" y="445.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="12.5" fill="#555" text-anchor="middle">Q 的 H 投影 = ef（铅垂面积聚）</text></svg><figcaption>图 7-1　一般位置直线 EF 与一般位置平面 △ABC 求交点：过 EF 作铅垂面 Q（H 投影积聚于 ef），Q 与平面的交线为 1–2，1′2′ 与 e′f′ 的交点即 k′</figcaption></figure>
+
+<div class="box warn">
+<p><b>辅助面选哪个？</b>选<b>铅垂面或正垂面</b>都行，但必须让它的积聚投影<b>正好盖在直线的一个投影上</b>。所以：直线哪个投影画着顺手，就选那个方向的辅助面。<b>不要选一般位置面当辅助面</b>——那就没意义了。</p>
+</div>
+
+<h3><span class="tag">T16</span>两平面求交线</h3>
+<p><b>两种方法，看情况选：</b></p>
+<table>
+<tr><th style="width:22%">情况</th><th>方法</th></tr>
+<tr><td>两个平面<b>都有</b>积聚性（都是垂直面）</td><td>两积聚线的交点即交线的一个投影端点；配合另一个投影直接连。<b>1 分钟</b></td></tr>
+<tr><td>一个有积聚、一个一般位置</td><td>把"一般位置面的两条边"分别与该垂直面求交点（用 T14 的办法求两次），两点连线即交线。<b>3 分钟</b></td></tr>
+<tr><td>两个都是<b>一般位置</b>平面</td><td><b>辅助平面法</b>：作两个辅助平面（一横一竖），各求一条交线，两条交线的交点即所求交线上的一点；做两次得两点，连线。<b>8 分钟，题量大就先跳过</b></td></tr>
+</table>
+<div class="box key">
+<p><b>判交线可见性的傻瓜办法：</b>交线把每个平面分成"看得见"和"看不见"两部分。<b>在每个面的轮廓上取重影点比远近，逐段判</b>。考试时若时间不够，宁可把可见性判错，也要把交线画出来——交线本身分最多。</p>
+</div>
+
+<h2>8. 垂直与距离（题型 T17–T19）</h2>
+
+<h3><span class="tag">T17</span>过点作平面的垂线（必考）</h3>
+<div class="box key">
+<p class="big">核心规则（一句话）</p>
+<p>直线垂直于平面 ⟹ 它垂直于平面内<b>所有</b>直线，特别是<b>水平线</b>和<b>正平线</b>。由直角投影定理：</p>
+<p style="text-align:center;font-size:16.5px">
+垂线的 <b>水平投影 ⊥ 平面内水平线的水平投影</b><br>
+垂线的 <b>正面投影 ⊥ 平面内正平线的正面投影</b></p>
+</div>
+<div class="step">
+<p><b>①</b> 在平面内作一条<b>水平线</b>（V 投影中 ∥OX，投影到 H），得它的 H 投影 12。</p>
+<p><b>②</b> 在平面内作一条<b>正平线</b>（H 投影中 ∥OX，投影到 V），得它的 V 投影 3′4′。</p>
+<p><b>③</b> 过已知点 k，作 <code>k·</code> ⊥ 12；过 k′ 作 <code>k′·</code> ⊥ 3′4′。两条线就是垂线的两个投影。</p>
+<p><b>④</b> 若要求垂足：垂线与平面求交点（用第 7 章的方法）。若要求距离：垂足到点的实长（直角三角形法或换面法）。</p>
+</div>
+<div class="box warn">
+<p><b>最常错的地方：</b>拿平面的一条<b>普通斜边</b>去作垂线。<b>必须是水平线和正平线</b>——因为只有平行于投影面的线才满足直角投影定理。这一步错了，后面全错。</p>
+</div>
+
+<h3><span class="tag">T18</span>两平面垂直</h3>
+<p><b>规则：</b>一个平面若<b>包含另一个平面的垂线</b>，则两平面垂直。</p>
+<p><b>做法：</b>①作已知平面的垂线（T17）；②过这条垂线作任意平面（通常是"包含垂线 + 一个已知点"的平面）。</p>
+
+<h3><span class="tag">T19</span>距离问题（一套模板打三种）</h3>
+<table>
+<tr><th style="width:26%">求什么</th><th>路线</th></tr>
+<tr><td><b>点到平面</b></td><td>作垂线（T17）→ 求垂足（第 7 章）→ 求两点间线段实长。<b>共 3 步。</b></td></tr>
+<tr><td><b>点到直线</b></td><td>换面法最快：两次换面把直线变成<b>垂直线</b>（积聚成点），点到点的距离直接量。</td></tr>
+<tr><td><b>两平行平面／平行线</b></td><td>转化成"点到面／点到线"，同上。</td></tr>
+</table>
+<div class="box tip">
+<p><b>时间策略：</b>距离题步骤多、极易算错，<b>放在卷子后半段做</b>。先把"求交点、求交线、求截交线"这些步骤少的分拿到手。</p>
+</div>
+
+
+<h2>9. 立体与截交线（题型 T20–T22）</h2>
+
+<h3><span class="tag">T20</span>平面立体的表面取点（送分）</h3>
+<p><b>规则：</b>点在立体表面上 ⟹ 点必在表面上的某条<b>棱线</b>或某个<b>面内的辅助线</b>上。</p>
+<ul>
+<li>点在<b>棱上</b>：直接用定比性（T4）。</li>
+<li>点在<b>面上</b>：在该面内作辅助线（T9 的办法），把点落在辅助线上。</li>
+<li><b>不可见表面上的点要加括号</b>，如 (k′)。这是给分点。</li>
+</ul>
+
+<h3><span class="tag">T21</span>平面截平面立体（截交线）</h3>
+<div class="box key">
+<p><b>本质：</b>截交线 = 截平面与立体表面的<b>公共点</b>的集合。所以最朴素的办法就是：<b>求截平面与每一条棱的交点，然后按表面顺序连起来。</b></p>
+<p style="text-align:center;font-size:16.5px">截交线 = 求每个棱的交点 → 同面连线 → 判可见</p>
+</div>
+<div class="step">
+<p><b>①</b> 看截平面的位置：有积聚性就直接在积聚线上取点；没有就先换成垂直面（换面法）或用辅助面。</p>
+<p><b>②</b> 逐条棱求交点，编号 1、2、3……</p>
+<p><b>③</b> <b>同一个表面上的两个点才能连线</b>（这是最易错的一步，连错就全错）。</p>
+<p><b>④</b> 判可见：位于可见表面上的截交线段画粗实线，位于不可见表面上的画虚线。</p>
+</div>
+
+<h3><span class="tag">T22</span>平面截回转体（圆柱／圆锥／球）</h3>
+<p><b>先分清是哪种截交线，再谈画法：</b></p>
+<table>
+<tr><th style="width:20%">立体</th><th style="width:38%">截平面位置</th><th>截交线</th></tr>
+<tr><td rowspan="3"><b>圆柱</b></td><td>垂直于轴线</td><td>圆</td></tr>
+<tr><td>倾斜于轴线（与所有素线相交）</td><td><b>椭圆</b>（考得最多）</td></tr>
+<tr><td>平行于轴线</td><td>两条素线（矩形）</td></tr>
+<tr><td rowspan="5"><b>圆锥</b></td><td>垂直于轴线</td><td>圆</td></tr>
+<tr><td>过锥顶</td><td>两条相交直线（三角形）</td></tr>
+<tr><td>与所有素线相交（倾角 &gt; 半锥角）</td><td>椭圆</td></tr>
+<tr><td>平行于一条素线</td><td>抛物线</td></tr>
+<tr><td>平行于两条素线（倾角 &lt; 半锥角）</td><td>双曲线</td></tr>
+<tr><td><b>球</b></td><td>任何位置</td><td><b>永远是圆</b>（投影为圆或椭圆）</td></tr>
+</table>
+
+<p><b>求截交线的通用方法：表面取点法（也叫素线法／纬圆法）</b></p>
+<div class="box key">
+<p><b>三步：</b>①在"有积聚性"的那个投影上取若干个点（一般取特殊点：最高、最低、最左、最右、转向点，再加 2–4 个中间点）；②把这些点投到另一个投影上；③光滑连线（<b>必须用曲线板或徒手光滑，不能画折线</b>）。</p>
+<p class="lead">特殊点决定曲线的"骨架"，中间点决定"胖瘦"。<b>只画特殊点会画成折线，只画中间点会画歪</b>——两类都要。</p>
+</div>
+
+<figure class=""><svg viewBox="0 0 600 500" xmlns="http://www.w3.org/2000/svg" role="img"><polygon points="200.0,130.0 340.0,130.0 340.0,270.0 200.0,270.0" fill="none" stroke="#111" stroke-width="1.7" stroke-linejoin="round"/>
+<line x1="270.0" y1="118.0" x2="270.0" y2="282.0" stroke="#888" stroke-width="0.9" stroke-linecap="round" stroke-dasharray="12 3 2 3"/>
+<line x1="200.0" y1="190.0" x2="340.0" y2="230.0" stroke="#b3261e" stroke-width="2.2" stroke-linecap="round"/>
+<text x="344.0" y="232.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="13" fill="#b3261e" text-anchor="start" font-weight="700">Pv（积聚）</text>
+<text x="270.0" y="122.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="13" fill="#555" text-anchor="middle">主视图（V）</text>
+<circle cx="270" cy="370" r="70" fill="none" stroke="#111" stroke-width="1.7"/>
+<line x1="270.0" y1="292.0" x2="270.0" y2="448.0" stroke="#888" stroke-width="0.9" stroke-linecap="round" stroke-dasharray="12 3 2 3"/>
+<text x="270.0" y="458.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="13" fill="#555" text-anchor="middle">俯视图（H）：圆柱面积聚成圆</text>
+<polygon points="410.0,130.0 550.0,130.0 550.0,270.0 410.0,270.0" fill="none" stroke="#999" stroke-width="1.0" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<ellipse cx="480" cy="210" rx="70" ry="20" fill="none" stroke="#b3261e" stroke-width="2.2"/>
+<line x1="480.0" y1="118.0" x2="480.0" y2="282.0" stroke="#888" stroke-width="0.9" stroke-linecap="round" stroke-dasharray="12 3 2 3"/>
+<text x="480.0" y="122.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="13" fill="#b3261e" text-anchor="middle" font-weight="700">W 投影：椭圆</text>
+<text x="480.0" y="456.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="13" fill="#b3261e" text-anchor="middle">椭圆：水平半轴 = r = 70</text>
+<text x="480.0" y="474.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="13" fill="#b3261e" text-anchor="middle">竖直半轴 = r·k（k = 斜线斜率）</text>
+<line x1="340.0" y1="190.0" x2="410.0" y2="190.0" stroke="#0b5f8a" stroke-width="0.9" stroke-linecap="round" stroke-dasharray="2 3"/>
+<line x1="340.0" y1="230.0" x2="410.0" y2="230.0" stroke="#0b5f8a" stroke-width="0.9" stroke-linecap="round" stroke-dasharray="2 3"/>
+<text x="375.0" y="184.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="11.5" fill="#0b5f8a" text-anchor="middle">高平齐</text></svg><figcaption>图 9-1　正垂面斜截圆柱：V 投影积聚成斜线，H 投影积聚成圆（圆柱面积聚），W 投影是椭圆（长轴 2r、短轴 2r·k）</figcaption></figure>
+
+<div class="box tip">
+<p><b>图 9-1 的三个要点（考试常原样出）</b></p>
+<ol>
+<li><b>V 投影积聚</b>：正垂面的正面投影是一条线，所以截交线的 V 投影就是这条斜线段——<b>这是白给的</b>。</li>
+<li><b>H 投影积聚</b>：圆柱的轴线铅垂，圆柱面在 H 面<b>积聚成一个圆</b>，所以截交线的 H 投影必在这个圆上（通常是整圆）。</li>
+<li><b>W 投影是椭圆</b>：水平半轴 = 圆柱半径 r；竖直半轴 = r × 斜线的斜率 k。<b>这个公式可以直接算，帮你验证画得对不对。</b></li>
+</ol>
+</div>
+<div class="box warn">
+<p><b>圆锥的取点一定要用"纬圆法"</b>（在圆锥面上作垂直于轴线的圆，把点转过去），因为圆锥面没有积聚性、素线也不好找。<b>球面上取点也用纬圆法</b>（作平行于投影面的圆）。这两个是固定套路，背下来。</p>
+</div>
+
+
+<h2>10. 相贯线（题型 T23）</h2>
+<p><b>什么叫相贯线：</b>两个立体<b>表面相交</b>产生的交线。<b>相贯线一定同时属于两个表面</b>——这句话是解题的全部钥匙。</p>
+
+<div class="box key">
+<p><b>两种情况，两套打法</b></p>
+<p><b>① 至少有一个回转体的投影有积聚性</b>（比如轴线垂直于投影面的圆柱，投影是个圆）→ 用<b>表面取点法</b>：在积聚的那个投影上取点，投到另一个投影上去。<b>这是主流考法。</b></p>
+<p><b>② 两个都没有积聚性</b>（比如圆锥与球、两个斜放的圆柱）→ 用<b>辅助平面法</b>：作一个辅助平面同时截两个体，得到两条截交线，两线的交点就是相贯线上的点。做 5–7 次，光滑连起来。</p>
+</div>
+
+<figure class=""><svg viewBox="0 0 620 500" xmlns="http://www.w3.org/2000/svg" role="img"><polygon points="210.0,170.0 410.0,170.0 410.0,290.0 210.0,290.0" fill="none" stroke="#111" stroke-width="1.7" stroke-linejoin="round"/>
+<polygon points="280.0,110.0 340.0,110.0 340.0,290.0 280.0,290.0" fill="none" stroke="#111" stroke-width="1.7" stroke-linejoin="round"/>
+<path d="M280,170 Q310,216 340,170" fill="none" stroke="#b3261e" stroke-width="2.4"/>
+<path d="M280,178 Q310,224 340,178" fill="none" stroke="#b3261e" stroke-width="1.2" stroke-dasharray="5 3"/>
+<text x="310.0" y="100.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="13" fill="#b3261e" text-anchor="middle" font-weight="700">主视图（V）：相贯线要画</text>
+<text x="196.0" y="176.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="12.5" fill="#b3261e" text-anchor="end">1′</text>
+<text x="344.0" y="176.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="12.5" fill="#b3261e" text-anchor="start">2′</text>
+<polygon points="210.0,350.0 410.0,350.0 410.0,470.0 210.0,470.0" fill="none" stroke="#111" stroke-width="1.5" stroke-linejoin="round"/>
+<circle cx="310" cy="410" r="30" fill="none" stroke="#2e6b30" stroke-width="2.2"/>
+<line x1="310.0" y1="340.0" x2="310.0" y2="480.0" stroke="#888" stroke-width="0.9" stroke-linecap="round" stroke-dasharray="12 3 2 3"/>
+<text x="310.0" y="500.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="12.5" fill="#2e6b30" text-anchor="middle">俯视图（H）：相贯线与小圆柱的圆重合</text>
+<circle cx="530" cy="230" r="60" fill="none" stroke="#2e6b30" stroke-width="2.2"/>
+<line x1="530.0" y1="160.0" x2="530.0" y2="300.0" stroke="#888" stroke-width="0.9" stroke-linecap="round" stroke-dasharray="12 3 2 3"/>
+<line x1="460.0" y1="230.0" x2="600.0" y2="230.0" stroke="#888" stroke-width="0.9" stroke-linecap="round" stroke-dasharray="12 3 2 3"/>
+<text x="530.0" y="310.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="12.5" fill="#2e6b30" text-anchor="middle">W 投影：与大圆柱的圆重合</text>
+<line x1="410.0" y1="170.0" x2="470.0" y2="170.0" stroke="#0b5f8a" stroke-width="0.8" stroke-linecap="round" stroke-dasharray="2 3"/>
+<line x1="410.0" y1="290.0" x2="470.0" y2="290.0" stroke="#0b5f8a" stroke-width="0.8" stroke-linecap="round" stroke-dasharray="2 3"/></svg><figcaption>图 10-1　两圆柱正交：小圆柱铅垂、大圆柱侧垂。相贯线在 H 面与小圆柱的圆重合、在 W 面与大圆柱的圆重合，只有 V 面要画曲线</figcaption></figure>
+
+<div class="step">
+<p><b>两圆柱正交 · 考试标准流程（图 10-1）</b></p>
+<p><b>① 找积聚</b>：H 面里小圆柱积聚成圆 → 相贯线的 H 投影就是这段圆弧；W 面里大圆柱积聚成圆 → 相贯线的 W 投影就是这段圆弧。<b>两个投影已经免费拿到。</b></p>
+<p><b>② 定特殊点</b>：交线的最高点、最低点、最左点、最右点（正中间的 1′、2′ 等）。这几个点决定曲线的轮廓。</p>
+<p><b>③ 求一般点</b>：在 H 投影的圆上取 2–4 个中间点，向上投（得 V 投影的 x 位置），再从 W 投影的圆上量高度（得 V 投影的 z），交点即 V 投影上的点。</p>
+<p><b>④ 光滑连线</b>：按顺序连，<b>曲线要光滑，不能有折角</b>。可见段粗实线，不可见段虚线。</p>
+</div>
+<div class="box tip">
+<p><b>三个必背特例（选择题常考）</b></p>
+<ol>
+<li><b>两圆柱直径相等、轴线正交</b> → 相贯线是<b>两条相交的直线</b>（在 V 投影上表现为两条斜线）。</li>
+<li><b>两圆柱轴线重合</b> → 不相交（无相贯线）。</li>
+<li><b>圆柱与球同轴</b> → 相贯线是一个<b>垂直于轴线的圆</b>。</li>
+</ol>
+</div>
+
+<h2>11. 轴测图与展开图（题型 T24–T25，分值小，最后学）</h2>
+
+<h3><span class="tag">T24</span>轴测图（正等测 / 斜二测）</h3>
+<table>
+<tr><th style="width:18%">类型</th><th style="width:26%">轴间角</th><th style="width:20%">轴向伸缩系数</th><th>画法要点</th></tr>
+<tr><td><b>正等轴测</b></td><td>三轴互成 120°</td><td>p=q=r=1（简化）</td><td>三个方向都按实际长度量；椭圆用四心法近似</td></tr>
+<tr><td><b>斜二测</b></td><td>X 水平、Z 竖直、Y 与 X 成 45°</td><td>p=r=1，q=0.5</td><td>正面反映实形，最适合"正面形状复杂"的物体</td></tr>
+</table>
+<p><b>画法三步：</b>①定轴（画三条轴）；②按坐标逐点量取（<b>只能沿轴向量，不能斜着量</b>）；③连轮廓、加粗可见棱、虚线画不可见棱。</p>
+<div class="box warn">
+<p><b>最常见的错：</b>斜二测里忘了 Y 方向要<b>乘 0.5</b>。这是唯一需要乘系数的地方，年年有人错。</p>
+</div>
+
+<h3><span class="tag">T25</span>立体表面展开</h3>
+<p><b>本质：</b>把立体表面"摊平"，<b>展开图上每条线的长度必须等于实长</b>——所以展开图的核心动作还是<b>求实长</b>（第 4 章、第 6 章的东西）。</p>
+<ul>
+<li><b>棱柱</b>：各侧面是矩形，按棱线依次摊开。</li>
+<li><b>棱锥</b>：先求各侧棱实长（直角三角形法），再按三角形依次摊开。</li>
+<li><b>圆柱</b>：展开是矩形（宽 = 周长 πD，高 = 柱高）。</li>
+<li><b>圆锥</b>：展开是扇形（扇形半径 = 素线实长，弧长 = 底圆周长）。</li>
+</ul>
+
+
+<h2>12. 八天日程表（逐时段，照着做就行）</h2>
+<p class="lead">今天是 <b>12 月 1 日（周一）</b>，考试假设在 <b>12 月 9 日</b>。下面每天分"标准版"（3.5–4.5 小时）和"压缩版"（1.5 小时）两列——哪天有事就用压缩版，<b>但"手绘"这一项一天都不能断</b>。</p>
+
+<div class="box warn">
+<p><b>三条不可谈判的规则（贴在墙上）</b></p>
+<ol>
+<li><b>每天必须动笔 ≥ 40 分钟。</b>只看不画＝没学。画法几何是肌肉记忆，不是知识。</li>
+<li><b>每张图必须自检。</b>用三等规律 + 圆规卡距离，错了当场重画，不要"先记下来以后再看"。</li>
+<li><b>每天睡前 5 分钟口述。</b>闭眼把今天学的作图步骤说一遍（说给自己听）。说不出来的，就是没学会。</li>
+</ol>
+</div>
+
+<h3>D1 · 12/01 周一（今天，2 小时）　目标：开脑 + 会画点</h3>
+<table>
+<tr><th style="width:16%">时段</th><th style="width:46%">做什么</th><th>验收标准</th></tr>
+<tr><td>第 1 段<br>30 min</td><td>读<b>第 1 章</b>（1.1–1.3），边读边在图 1-1、1-2 上用手比划</td><td>能说出"为什么一个投影不够"</td></tr>
+<tr><td>第 2 段<br>40 min</td><td>抄<b>图 1-3</b> 三遍（坐标按第 1 章末尾的表格换三组），每遍画完用自检四条量一遍</td><td>三张图都通过自检；第三遍 ≤ 6 分钟</td></tr>
+<tr><td>第 3 段<br>30 min</td><td>读<b>第 3 章</b>，做 T1 两题、T2 两题（自己编坐标）</td><td>重影点可见性判断 4 题全对</td></tr>
+<tr><td>第 4 段<br>10 min</td><td>口述：三面投影是怎么摊平的？三等规律是什么？</td><td>不看书画出三视图布局</td></tr>
+</table>
+
+<h3>D2 · 12/02 周二（3.5 小时）　目标：直线全通</h3>
+<table>
+<tr><th style="width:16%">时段</th><th style="width:46%">做什么</th><th>验收标准</th></tr>
+<tr><td>热手 15 min</td><td>默写"三等规律" + 画一组点坐标（不看第 1 章）</td><td>6 分钟内画完，位置全对</td></tr>
+<tr><td>主课 50 min</td><td>读<b>第 4 章</b> T3、T4；<b>手抄"三种位置直线"表一遍</b></td><td>能对着任意直线说出它是什么位置</td></tr>
+<tr><td>手绘 60 min</td><td>抄<b>图 4-1</b> 两遍：第一遍照抄；第二遍用 A(40,10,15)、B(120,70,55) 自己算实长与 α，画完用尺量</td><td>两遍误差 ≤ 2 mm；能背出"四组合表"</td></tr>
+<tr><td>做题 40 min</td><td>读 T6、T7 + 抄<b>图 4-2</b>；自己出一组"交叉直线"判可见性</td><td>能说清"为什么 V 投影里不垂直"</td></tr>
+<tr><td>收尾 15 min</td><td>默写直线表 7 行（不看书）→ 对答案 → 错的圈出来</td><td>7 行至少对 5 行</td></tr>
+</table>
+
+<h3>D3 · 12/03 周三（3.5 小时）　目标：平面 + 平面内取点</h3>
+<table>
+<tr><th style="width:16%">时段</th><th style="width:46%">做什么</th><th>验收标准</th></tr>
+<tr><td>热手 15 min</td><td>重画图 4-1（不看）</td><td>8 分钟内完成</td></tr>
+<tr><td>主课 50 min</td><td>读<b>第 5 章</b> T8；手抄"平面三种位置"表</td><td>能由投影反推平面名称</td></tr>
+<tr><td>手绘 60 min</td><td>抄<b>图 5-1</b> 三遍；第三遍<b>换一条辅助线</b>，验证得到同一个 k′</td><td>三次 k′ 位置一致（误差 ≤ 1 mm）</td></tr>
+<tr><td>做题 40 min</td><td>读 T10，练"在给定平面内作水平线、正平线"各 2 条</td><td>水平线在 V 投影里 ∥OX，正平线在 H 里 ∥OX</td></tr>
+<tr><td>收尾 15 min</td><td>默写平面表 + 口述"平面内取点的唯一方法"</td><td>能一句话答出：先在面内作辅助线</td></tr>
+</table>
+
+<h3>D4 · 12/04 周四（4 小时）　目标：换面法（<b>全书最重要的一天</b>）</h3>
+<table>
+<tr><th style="width:16%">时段</th><th style="width:46%">做什么</th><th>验收标准</th></tr>
+<tr><td>热手 15 min</td><td>重画图 5-1</td><td>10 分钟内完成</td></tr>
+<tr><td>主课 60 min</td><td>读<b>第 6 章</b> 6.1–6.2，<b>把"两条铁律 + 点的换面规律"抄 3 遍</b></td><td>能闭眼说出"新投影到新轴的距离 = 旧投影到旧轴的距离"</td></tr>
+<tr><td>手绘 80 min</td><td>抄<b>图 6-1</b> 三遍；第二、三遍换坐标自己算；每遍都用尺子量实长并与公式对</td><td>三遍实长与公式值误差 ≤ 2 mm</td></tr>
+<tr><td>做题 45 min</td><td>读 T12 表，练"二次换面"：把一条一般位置直线换成垂直线（画 1 遍）</td><td>第二次换面后直线投影缩成一点</td></tr>
+<tr><td>收尾 20 min</td><td>默写"换面法四种标准用法"表 + 口述新轴方向三句口诀</td><td>表格 4 行全对</td></tr>
+</table>
+<div class="box tip">
+<p><b>D4 是分水岭。</b>如果今天只能学一章，就学这一章。换面法通了，后面所有大题都有救；换面法不通，后面的题只能靠运气。<b>今天画不够三遍，明天不许学新内容。</b></p>
+</div>
+
+<h3>D5 · 12/05 周五（4 小时）　目标：求交点 / 求交线 / 作垂线</h3>
+<table>
+<tr><th style="width:16%">时段</th><th style="width:46%">做什么</th><th>验收标准</th></tr>
+<tr><td>热手 15 min</td><td>重画图 6-1</td><td>12 分钟内完成</td></tr>
+<tr><td>主课 50 min</td><td>读<b>第 7 章</b> T14、T15</td><td>能说出"辅助面为什么必须垂直于 H 或 V"</td></tr>
+<tr><td>手绘 70 min</td><td>抄<b>图 7-1</b> 两遍；第二遍自己编一条直线（穿过三角形）重做</td><td>k′ 同时落在 1′2′ 与 e′f′ 上</td></tr>
+<tr><td>做题 60 min</td><td>读 T16 表；练"直线与铅垂面求交点"3 题（每题都判可见性）</td><td>3 题全对，可见性判断有依据</td></tr>
+<tr><td>收尾 25 min</td><td>读<b>第 8 章</b> T17；抄"垂线两投影"的那句话 3 遍</td><td>能背出"水平投影 ⊥ 水平线、正面投影 ⊥ 正平线"</td></tr>
+</table>
+
+<h3>D6 · 12/06 周六（4.5 小时）　目标：立体表面取点 + 截交线</h3>
+<table>
+<tr><th style="width:16%">时段</th><th style="width:46%">做什么</th><th>验收标准</th></tr>
+<tr><td>热手 15 min</td><td>默写"垂线两投影"规则 + 重画一个小交点图</td><td>3 分钟内写完口诀</td></tr>
+<tr><td>主课 60 min</td><td>读<b>第 9 章</b> T20、T21、T22，重点是那张"截交线形状表"</td><td>能背出圆柱三种、圆锥五种、球一种</td></tr>
+<tr><td>手绘 80 min</td><td>抄<b>图 9-1</b> 两遍；第二遍改截平面斜率，验证"椭圆竖直半轴 = r·k"</td><td>算出的半轴与图上量的一致</td></tr>
+<tr><td>做题 70 min</td><td>练：①棱锥表面取点 2 题；②圆柱截交（垂直截、平行截）各 1 题</td><td>不可见点加括号；曲线光滑</td></tr>
+<tr><td>收尾 20 min</td><td>口述"表面取点法三步"</td><td>能说出特殊点 + 中间点各要几个</td></tr>
+</table>
+
+<h3>D7 · 12/07 周日（4.5 小时）　目标：相贯线 + 轴测 + 第一次综合</h3>
+<table>
+<tr><th style="width:16%">时段</th><th style="width:46%">做什么</th><th>验收标准</th></tr>
+<tr><td>主课 50 min</td><td>读<b>第 10 章</b>（相贯线）+ 图 10-1</td><td>能说出"哪个投影是白给的"</td></tr>
+<tr><td>手绘 70 min</td><td>抄<b>图 10-1</b> 两遍；第二遍改小圆柱直径，观察曲线变化</td><td>曲线光滑，特殊点齐全</td></tr>
+<tr><td>速读 40 min</td><td>读<b>第 11 章</b>（轴测、展开），只记"斜二测 Y 乘 0.5"这类结论</td><td>能画一个简单长方体的正等测</td></tr>
+<tr><td>综合 90 min</td><td><b>限时做附录 A 的 12 道自测题</b>（先做前 9 道，后 3 道选做）</td><td>对 ≥ 7 道；错题立刻回炉到对应章节</td></tr>
+</table>
+
+<h3>D8 · 12/08 周一（4 小时）　目标：全真模拟 + 错题回炉（<b>不学新东西</b>）</h3>
+<table>
+<tr><th style="width:16%">时段</th><th style="width:46%">做什么</th><th>验收标准</th></tr>
+<tr><td>模拟 90 min</td><td><b>限时 90 分钟</b>做完附录 A 全部 12 题（当作真考试，不翻书、不看答案）</td><td>按时交卷，不空题</td></tr>
+<tr><td>对答案 60 min</td><td>逐题对答案，把错的按"概念错 / 作图错 / 粗心"分类记进错题本</td><td>每道错题写一句"错在哪"</td></tr>
+<tr><td>回炉 50 min</td><td>只看错题本 + 两张最重要的表（直线表、换面法四用法表）</td><td>错题能重画一遍</td></tr>
+<tr><td>收尾 20 min</td><td>整理考试用品；口述"考场流程"（第 13 章）</td><td>能说出 9 步流程</td></tr>
+</table>
+<div class="box warn">
+<p><b>D8 晚上不许熬夜。</b>画法几何考的是清醒的手，不是记住的量。睡够 7 小时比多背一张表值钱。</p>
+</div>
+
+<h3>压缩版（每天只有 1.5 小时时用）</h3>
+<table>
+<tr><th class="c" style="width:10%">天</th><th style="width:44%">只做这三件事</th><th>放弃什么</th></tr>
+<tr><td class="c">D1</td><td>读第 1 章 → 抄图 1-3 两遍</td><td>第 3 章</td></tr>
+<tr><td class="c">D2</td><td>抄"直线表" → 抄图 4-1 两遍</td><td>T6、T7</td></tr>
+<tr><td class="c">D3</td><td>抄"平面表" → 抄图 5-1 两遍</td><td>T10</td></tr>
+<tr><td class="c">D4</td><td>背两条铁律 → 抄图 6-1 三遍</td><td>二次换面</td></tr>
+<tr><td class="c">D5</td><td>抄图 7-1 两遍 → 背垂线两投影</td><td>两平面交线</td></tr>
+<tr><td class="c">D6</td><td>背截交线形状表 → 抄图 9-1 两遍</td><td>圆锥、球</td></tr>
+<tr><td class="c">D7</td><td>抄图 10-1 两遍 → 做自测题 1–6</td><td>轴测、展开</td></tr>
+<tr><td class="c">D8</td><td>做自测题 7–12 → 对答案 → 回炉</td><td>模拟卷</td></tr>
+</table>
+
+
+<h2>13. 考场流程与救命方案</h2>
+
+<h3>13.1 发卷后 90 分钟怎么分配（按 100 分卷）</h3>
+<table>
+<tr><th style="width:14%">时间</th><th style="width:30%">做什么</th><th>为什么</th></tr>
+<tr><td>0–3 min</td><td><b>通卷扫描</b>：把所有题按"会 / 半会 / 不会"标 √ ○ ×，<b>不动笔</b></td><td>先建立全局，避免在一道题上吊死</td></tr>
+<tr><td>3–35 min</td><td>做所有 <b>√</b> 题（点的投影、直线位置、截交形状判断、填空选择）</td><td>先把稳的分锁进兜里，心态立刻稳</td></tr>
+<tr><td>35–70 min</td><td>做 <b>○</b> 题（求交点、换面法、截交线）</td><td>这些是主力分，需要连续思考</td></tr>
+<tr><td>70–85 min</td><td>做 <b>×</b> 题里"能写出前两步"的（<b>写步骤就有过程分</b>）</td><td>画法几何按步给分，作辅助线也有分</td></tr>
+<tr><td>85–90 min</td><td><b>全卷自检</b>：三等规律扫一遍、加粗结果线、补可见性、写全标注</td><td>这一步通常能捡回 5–8 分</td></tr>
+</table>
+
+<h3>13.2 卡住时的三个动作（不许超过 3 分钟）</h3>
+<div class="box key">
+<p><b>① 回到三问</b>：结果是什么？哪里有积聚性？要不要换面？——90% 的卡住是"没找到积聚性"。</p>
+<p><b>② 换方法</b>：辅助面法卡住就换换面法；换面法卡住就换直角三角形法。<b>同一道题至少有两条路。</b></p>
+<p><b>③ 写上前两步走人</b>：把已知投影标好、把辅助线画上、写上"过 EF 作铅垂面 Q"，然后跳到下一题。<b>空着是 0 分，写两步可能有 3 分。</b></p>
+</div>
+
+<h3>13.3 只剩 3 天 / 只剩 1 天的降级方案</h3>
+<div class="grid">
+<div class="box warn">
+<p><b>只剩 3 天</b></p>
+<ol>
+<li>第 1 天：第 1 章 + 第 4 章（直线）+ 图 4-1 三遍。</li>
+<li>第 2 天：第 6 章（换面法）+ 图 6-1 三遍 + 第 7 章 T14/T15。</li>
+<li>第 3 天：第 9 章截交形状表 + 自测题 1–9 + 错题回炉。</li>
+</ol>
+<p class="lead">放弃：相贯线细节、轴测、展开、两平面交线的一般情况。</p>
+</div>
+<div class="box warn">
+<p><b>只剩 1 天（明天就考）</b></p>
+<ol>
+<li>上午：背两张表（直线三种位置、截交线形状）+ 三等规律。</li>
+<li>下午：抄图 4-1、图 6-1、图 9-1 各一遍（<b>只抄，不研究</b>）。</li>
+<li>晚上：做自测题 1–6 + 看答案 + 抄"五步落笔"和"三问识别"各 3 遍。</li>
+<li>睡前：口述考场 90 分钟分配。</li>
+</ol>
+<p class="lead">这一天的目标不是学会，是"拿到能拿的分"：点、直线位置判断、截交形状、填空选择，加起通常有 35–45 分。</p>
+</div>
+</div>
+
+<h3>13.4 考前 24 小时清单</h3>
+<ul class="chk">
+<li>铅笔削好 2 支（HB 或 2B），一支画粗线一支画细线；橡皮不带脏的。</li>
+<li>直尺（30 cm 透明）、三角板、圆规、量角器——<b>圆规一定要带</b>，搬距离、卡长度全靠它。</li>
+<li>两张表默写一遍（直线表、换面法四用法表），错的抄 3 遍。</li>
+<li>错题本从头翻一遍，每道题在心里"过一遍作图顺序"（不重画）。</li>
+<li>睡够 7 小时；考试当天早饭吃蛋白质，别只喝咖啡。</li>
+</ul>
+
+
+<h2>附录 A · 12 道自测题（D7、D8 用）</h2>
+<p class="lead">做法：<b>限时 90 分钟，不翻书、不看答案</b>，写在白纸上（要画图）。做完再展开答案逐题对。每题标了分值，总分 100。</p>
+
+<h3>A-1（8 分）已知点 A(30, 20, 40)，求三面投影，并写出 A 到三个投影面的距离。</h3>
+<details><summary>看答案</summary>
+<p><b>作图：</b>a′ 在 O 右 30、上 40；a 在 O 右 30、下 20；a″ 在 O 右 20（W 区）、上 40。</p>
+<p><b>距离：</b>到 W 面 = x = 30；到 V 面 = y = 20；到 H 面 = z = 40。</p>
+<p><b>检查：</b>a′ 与 a 同一条竖线；a′ 与 a″ 同一条水平线；a 到 X 轴 20 ＝ a″ 到 Z 轴 20。</p>
+</details>
+
+<h3>A-2（8 分）已知 a(20,10)、b(20,60)、a′(20,30)、b′(20,70)，判断 AB 是什么位置直线，实长在哪一个投影上？</h3>
+<details><summary>看答案</summary>
+<p><b>侧平线（平行于 W 面）。</b></p>
+<p>理由：<code>ab</code> 是竖直线（平行 OY<sub>H</sub>），<code>a′b′</code> 是竖直线（平行 OZ）——两条投影都平行于轴，正是侧平线的特征。</p>
+<p><b>实长在 <code>a″b″</code> 上</b>（必须补画 W 投影才能量）。顺带：这条线反映 α 和 β，不反映 γ。</p>
+<p><b>陷阱提醒：</b>这类线的 <code>ab</code>、<code>a′b′</code> 都平行于轴，<b>不能用它们判断点是否在线上</b>。</p>
+</details>
+
+<h3>A-3（10 分）已知 A(0,0,0)、B(60,40,30)，求 AB 的实长及 α、β、γ（保留一位小数）。</h3>
+<details><summary>看答案</summary>
+<p>实长 = √(60² + 40² + 30²) = √6100 ≈ <b>78.1</b></p>
+<p>α（与 H 面）= arctan(Δz / √(Δx²+Δy²)) = arctan(30 / 72.1) ≈ <b>22.6°</b></p>
+<p>β（与 V 面）= arctan(Δy / √(Δx²+Δz²)) = arctan(40 / 67.1) ≈ <b>30.8°</b></p>
+<p>γ（与 W 面）= arctan(Δx / √(Δy²+Δz²)) = arctan(60 / 50) ≈ <b>50.2°</b></p>
+<p><b>自检：</b>sin²22.6° + sin²30.8° + sin²50.2° = 0.148 + 0.262 + 0.590 ≈ 1.00 ✓</p>
+</details>
+
+<h3>A-4（8 分）AB：a(10,20)、b(60,50)、a′(10,20)、b′(60,50)；CD：c(10,50)、d(60,20)、c′(10,60)、d′(60,30)。判断 AB 与 CD 的相对位置。</h3>
+<details><summary>看答案</summary>
+<p><b>交叉（异面）。</b></p>
+<p>理由：H 投影里两线交于 x=35 处（y 都是 35）。但把这个 x 投到 V 面：AB 在 x=35 处 z=35，CD 在 x=35 处 z=45，<b>两个"交点"不重合</b> → 交点不符合点的投影规律 → 交叉。</p>
+<p>该处是一对重影点：<b>CD 在上（z 大），V 投影中 CD 可见</b>；H 投影中两线 y 相同，属于"y 相同的重影"，需比较到 V 面的距离。</p>
+</details>
+
+<h3>A-5（8 分）△ABC 的两投影已知，k 已知（在 △abc 内），求 k′。写出步骤。</h3>
+<details><summary>看答案</summary>
+<p>① 过 <code>k</code> 任作一条直线，与 <code>ab</code> 交于 1、与 <code>bc</code>（或 <code>ac</code>）交于 2；</p>
+<p>② 把 1、2 引投影连线到 V 面，落在对应边上得 1′、2′；</p>
+<p>③ 连 1′2′；</p>
+<p>④ 从 <code>k</code> 向上引竖直线，与 1′2′ 的交点即 <code>k′</code>。</p>
+<p><b>自检：</b>换一条辅助线重做，k′ 必须落在同一点（误差 ≤ 1 mm）。</p>
+</details>
+
+<h3>A-6（10 分）已知 ab = 50（水平投影）、两端点高度差 Δz = 30，用换面法求实长，并画出新轴。</h3>
+<details><summary>看答案</summary>
+<p>实长 = √(50² + 30²) = √3400 ≈ <b>58.3</b></p>
+<p><b>新轴：</b>在 H 区外侧画一条与 <code>ab</code> 平行的 O₁X₁（离 ab 约 50 mm）。</p>
+<p><b>搬距离：</b>a′ 到 OX 的距离从 a 垂直新轴量出得 a₁′；b′ 同理得 b₁′（a₁′ 与 a 在新轴<b>两侧</b>）。</p>
+<p><b>结果：</b>a₁′b₁′ = 58.3，与新轴夹角 α = arctan(30/50) ≈ <b>31.0°</b>。</p>
+<p><b>用直角三角形法验算：</b>以 ab 为直角边、Δz 为另一直角边，斜边同样是 58.3 ✓</p>
+</details>
+
+<h3>A-7（8 分）铅垂面 P 的 H 投影积聚成一条线，直线 EF 穿过它。怎么求交点？</h3>
+<details><summary>看答案</summary>
+<p>① 交点的 H 投影 = <code>ef</code> 与 P 的积聚线的<b>交点 k</b>（直接看出来）；</p>
+<p>② 从 k 引投影连线到 V 面，与 <code>e′f′</code> 的交点即 <code>k′</code>；</p>
+<p>③ 判可见性：以 k 为界，用重影点法比较前后（y 大小），近的一段画粗实线，远的一段画虚线。</p>
+</details>
+
+<h3>A-8（10 分）一般位置直线 EF 与一般位置平面 △ABC 求交点，写出完整方法。</h3>
+<details><summary>看答案</summary>
+<p><b>辅助平面法，四步：</b></p>
+<p>① <b>作辅助面</b>：过 EF 作铅垂面 Q（H 投影积聚成 <code>ef</code> 本身）；</p>
+<p>② <b>求交线</b>：Q 与 △ABC 的交线 1–2。1 = <code>ef</code> ∩ <code>ab</code>，2 = <code>ef</code> ∩ <code>ac</code>；投到 V 面得 1′、2′，连 1′2′；</p>
+<p>③ <b>求交点</b>：<code>1′2′</code> ∩ <code>e′f′</code> = <code>k′</code>，再引投影连线到 <code>ef</code> 得 <code>k</code>；</p>
+<p>④ <b>判可见性</b>：取重影点比较远近，分段画实线/虚线。</p>
+<p><b>关键：</b>辅助面必须有积聚性，且积聚投影正好盖住直线的一个投影。</p>
+</details>
+
+<h3>A-9（8 分）过点 K 作 △ABC 的垂线。写出关键规则和步骤。</h3>
+<details><summary>看答案</summary>
+<p><b>关键规则：</b>垂线的水平投影 ⊥ 平面内<b>水平线</b>的水平投影；垂线的正面投影 ⊥ 平面内<b>正平线</b>的正面投影。</p>
+<p>① 在平面内作水平线（V 投影里画 ∥OX，投到 H 得 12）；</p>
+<p>② 在平面内作正平线（H 投影里画 ∥OX，投到 V 得 3′4′）；</p>
+<p>③ 过 k 作 ⊥12；过 k′ 作 ⊥3′4′；两条线就是所求垂线；</p>
+<p>④ 要求垂足就再求垂线与平面的交点；要求距离就求点与垂足之间线段的实长。</p>
+</details>
+
+<h3>A-10（7 分）圆柱被截平面截切，分别写出三种情况的截交线形状。</h3>
+<details><summary>看答案</summary>
+<p>① 截平面 <b>⊥ 轴线</b> → <b>圆</b>；</p>
+<p>② 截平面 <b>倾斜于轴线</b>（与所有素线相交）→ <b>椭圆</b>（V 投影积聚成斜线时，W 投影椭圆的竖直半轴 = r × 斜线斜率）；</p>
+<p>③ 截平面 <b>∥ 轴线</b> → <b>两条素线</b>（矩形）。</p>
+</details>
+
+<h3>A-11（7 分）两圆柱正交相贯，小圆柱铅垂、大圆柱侧垂。哪个投影上的相贯线是"白给"的？为什么？</h3>
+<details><summary>看答案</summary>
+<p><b>H 投影和 W 投影都是白给的。</b></p>
+<p>小圆柱轴线铅垂 → 圆柱面在 <b>H 面积聚成圆</b>，相贯线在圆柱面上，所以 H 投影就是这段圆弧；</p>
+<p>大圆柱轴线侧垂 → 圆柱面在 <b>W 面积聚成圆</b>，所以 W 投影就是那段圆弧。</p>
+<p>只需要画 <b>V 投影</b>的曲线：在 H 的圆上取点 → 投 x → 从 W 的圆上取 z → 得 V 上的点 → 光滑连线。</p>
+</details>
+
+<h3>A-12（8 分）给你一个物体的两个视图，补画第三个视图或缺线——通用检查清单是什么？</h3>
+<details><summary>看答案</summary>
+<p><b>四条清单（按顺序过）：</b></p>
+<p>① <b>长对正</b>：主视图与俯视图的每条竖线必须对齐；</p>
+<p>② <b>高平齐</b>：主视图与左视图的每条横线必须对齐；</p>
+<p>③ <b>宽相等</b>：用 45° 线把俯视图的深度搬到左视图，逐个特征点核；</p>
+<p>④ <b>面形闭合</b>：每个封闭线框都要在另两个视图里找到对应——<b>缺线往往出在"台阶、槽、孔、斜面"这四种结构上</b>。</p>
+<p>常见漏画：看不见的孔（虚线）、相贯线、截交线、对称中心线。</p>
+</details>
+
+<div class="hr"></div>
+
+<h2>附录 B · 错题本模板（D8 用，也可以现在就建）</h2>
+<table>
+<tr><th style="width:6%">#</th><th style="width:20%">题目</th><th style="width:16%">错在哪类</th><th style="width:30%">正确做法（一句话）</th><th>重画日期</th></tr>
+<tr><td class="c">1</td><td>　</td><td>□概念 □作图 □粗心</td><td>　</td><td>　</td></tr>
+<tr><td class="c">2</td><td>　</td><td>□概念 □作图 □粗心</td><td>　</td><td>　</td></tr>
+<tr><td class="c">3</td><td>　</td><td>□概念 □作图 □粗心</td><td>　</td><td>　</td></tr>
+</table>
+<p class="lead">用法：<b>每道错题必须用一句话写出"正确做法"</b>，写不出来说明还没懂，回去看对应章节。错题本不是抄题本，是"一句话规则本"。</p>
+
+<h2>附录 C · 配套音频（走路、吃饭、睡前听）</h2>
+<p>本手册配套 3 段中文口播，已用系统语音合成成 mp3，放在同一目录下：</p>
+<table>
+<tr><th style="width:34%">文件</th><th style="width:14%">时长</th><th>什么时候听</th></tr>
+<tr><td><code>01_开脑_投影是怎么回事.mp3</code></td><td class="c">约 4 分钟</td><td>D1 路上 / 睡前</td></tr>
+<tr><td><code>02_五步落笔与三问识别.mp3</code></td><td class="c">约 4 分钟</td><td>每天出门前</td></tr>
+<tr><td><code>03_换面法口诀.mp3</code></td><td class="c">约 3 分钟</td><td>D4 前后，反复听</td></tr>
+</table>
+<p class="lead"><b>怎么用：</b>音频只负责"建立语感"，不能代替手绘。听的时候手里拿支笔在空中比划，效果最好。听完能自己复述出来，才算过。</p>
+
+<h2>附录 D · 一页速查（考前 10 分钟看这个）</h2>
+<div class="box key">
+<p><b>三等：</b>长对正、高平齐、宽相等（45° 线搬深度）。</p>
+<p><b>直线：</b>平行线——平行面的投影倾斜且实长，另两投影平行轴；垂直线——垂直面的投影聚成点。</p>
+<p><b>平面：</b>垂直面——聚成线；平行面——反映实形，另两投影聚成线。</p>
+<p><b>直角三角形法：</b>投影 + 对面坐标差 → 斜边实长；求 α 用 H 投影配 Δz，求 β 用 V 配 Δy，求 γ 用 W 配 Δx。</p>
+<p><b>换面法：</b>新面 ⊥ 一个保留面；新面 ∥ 所求元素；<u>新投影到新轴的距离 = 旧投影到旧轴的距离</u>；连线垂直新轴。要平行→新轴∥投影，要垂直→新轴⊥投影。</p>
+<p><b>求交点：</b>有积聚性直接看；没有就过直线作铅垂面/正垂面，求交线，交线与直线相交。</p>
+<p><b>垂线：</b>水平投影 ⊥ 平面内水平线，正面投影 ⊥ 平面内正平线。</p>
+<p><b>截交：</b>圆柱——⊥轴线圆 / 斜交椭圆 / ∥轴线两素线；圆锥五种；球永远是圆。</p>
+<p><b>相贯：</b>先找积聚（哪个投影是圆，那个投影上的相贯线就是白给的），再表面取点、光滑连线。</p>
+</div>
+
+<div class="hr"></div>
+<p style="text-align:center;color:#666;font-size:13.5px">
+画法几何 · 8 天零基础急救手册　|　只学考的，只练画的　|　打印建议：A4 双面，第 12 章单面打印贴墙上
+</p>
+</div></body></html>

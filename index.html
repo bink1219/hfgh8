@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#0b5f8a">
+<title>画法几何 8 天</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--bg:#f4f2ec;--card:#fff;--ink:#1a1a1a;--mut:#6d6d6d;--line:#e6e3db;--ac:#0b5f8a;--warn:#b3261e;--ok:#2e6b30}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.62 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;padding-bottom:76px;-webkit-text-size-adjust:100%}
+header{position:sticky;top:0;z-index:9;background:rgba(244,242,236,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:calc(env(safe-area-inset-top) + 8px) 14px 8px}
+.hrow{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+h1{font-size:17px;margin:0}
+.dday{font-size:13px;color:var(--warn);font-weight:700;white-space:nowrap}
+.bar{height:6px;background:#e0ddd4;border-radius:99px;margin-top:7px;overflow:hidden}
+.bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,#0b5f8a,#2e6b30);transition:width .3s}
+.ptxt{font-size:12px;color:var(--mut);margin-top:4px}
+main{padding-top:6px}
+.card{background:var(--card);border-radius:14px;margin:10px 12px;padding:14px 15px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+h2{font-size:18px;margin:14px 14px 4px}
+.lead{font-size:13.5px;color:var(--mut);margin:0 14px 6px}
+.day h3{font-size:16px;margin:8px 0 10px}
+.dhead{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--mut)}
+.dn{background:var(--ac);color:#fff;border-radius:6px;padding:1px 7px;font-weight:700}
+.task{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-top:1px dashed var(--line);cursor:pointer}
+.task input{display:none}
+.box{flex:0 0 20px;width:20px;height:20px;border:2px solid #c9c4b8;border-radius:6px;margin-top:2px;position:relative;transition:.15s}
+.task input:checked+.box{background:var(--ok);border-color:var(--ok)}
+.task input:checked+.box:after{content:"";position:absolute;left:5px;top:1px;width:6px;height:11px;border:2px solid #fff;border-top:0;border-left:0;transform:rotate(42deg)}
+.tx b{display:block;font-size:15px;font-weight:600}
+.tx em{display:block;font-style:normal;font-size:12.5px;color:var(--mut);margin-top:1px}
+.task input:checked~.tx b{color:#9a9a9a;text-decoration:line-through}
+.aud{display:block;background:#eef4f8;border-radius:10px;padding:10px 12px;margin:8px 0;color:var(--ac);font-weight:600;text-decoration:none;font-size:14px}
+.qa .q{font-size:15px;font-weight:600;line-height:1.55}
+.qn{display:inline-block;min-width:22px;height:22px;line-height:22px;text-align:center;background:#f0ede5;border-radius:6px;font-size:12.5px;margin-right:7px;color:var(--mut)}
+details{margin-top:9px}
+summary{list-style:none;cursor:pointer;display:inline-block;background:var(--ac);color:#fff;font-size:13px;padding:5px 14px;border-radius:99px}
+summary::-webkit-details-marker{display:none}
+details[open] summary{background:#e8e4da;color:var(--mut)}
+.ans{margin-top:10px;font-size:14.5px;line-height:1.7;background:#faf9f5;border-left:3px solid var(--ok);padding:10px 12px;border-radius:0 10px 10px 0}
+.ch h4{margin:0 0 6px;font-size:15px;color:var(--ac)}
+.ch p{margin:0;font-size:14.5px;line-height:1.7}
+.fig{padding:10px 10px 14px}
+.ft{font-size:12.5px;color:var(--mut);margin:0 4px 6px}
+.svgbox{overflow-x:auto}
+.svgbox svg{width:100%;height:auto;display:block;min-width:300px}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:99;display:flex;background:#fff;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;border:0;background:none;padding:9px 0 10px;font-size:11.5px;color:#9b968c;font-family:inherit;line-height:1.3}
+nav button span{display:block;font-size:18px;line-height:1.25}
+nav button.on{color:var(--ac);font-weight:700}
+.pane{display:none}
+.pane.on{display:block}
+.note{font-size:13px;color:var(--mut);margin:0 14px 8px}
+</style></head><body>
+<header>
+ <div class="hrow"><h1>画法几何 · 8 天</h1><div class="dday" id="dday">—</div></div>
+ <div class="bar"><i id="bar"></i></div>
+ <div class="ptxt" id="ptxt">正在读进度…</div>
+</header>
+<main>
+<div class="pane on" id="p-today">
+ <h2>今日任务</h2>
+ <p class="lead">每天用 3 小时；很忙就只做标★的前两项，但手绘不能断。</p>
+ <div id="todaybox"></div>
+ <h2>配套音频</h2>
+ <div class="card"><a class="aud" href="./a1.mp3">♪ 01 · 投影是怎么回事（4分11秒）</a>
+<a class="aud" href="./a2.mp3">♪ 02 · 五步落笔与三问识别（4分11秒）</a>
+<a class="aud" href="./a3.mp3">♪ 03 · 换面法口诀（4分59秒）</a></div>
+</div>
+<div class="pane" id="p-plan">
+ <h2>八天全表</h2>
+ <p class="lead">勾选会自动保存。D1 12/01 → D8 12/08，考试 12/09。</p>
+ <section class="card day" data-day="1"><div class="dhead"><span class="dn">D1</span><span class="dd">12/01 周一</span></div><h3>开脑：投影到底在干什么</h3><label class="task" for="t1_0"><input type="checkbox" id="t1_0" data-k="t1_0"><span class="box"></span><span class="tx"><b>读“投影就是影子”这 8 分钟</b><em>能说出：为什么一个视图不够，必须要三个</em></span></label>
+<label class="task" for="t1_1"><input type="checkbox" id="t1_1" data-k="t1_1"><span class="box"></span><span class="tx"><b>画墙角三遍：V/H/W + 那条 45° 线</b><em>第三遍不看样图也能画出来</em></span></label>
+<label class="task" for="t1_2"><input type="checkbox" id="t1_2" data-k="t1_2"><span class="box"></span><span class="tx"><b>背三等规律：长对正／高平齐／宽相等</b><em>能默写，并能用手指比划出是哪两条线</em></span></label>
+<label class="task" for="t1_3"><input type="checkbox" id="t1_3" data-k="t1_3"><span class="box"></span><span class="tx"><b>听音频 01，合上后自己复述一遍</b><em>能讲给室友听懂</em></span></label></section>
+<section class="card day" data-day="2"><div class="dhead"><span class="dn">D2</span><span class="dd">12/02 周二</span></div><h3>点与直线（拿分最快的一天）</h3><label class="task" for="t2_0"><input type="checkbox" id="t2_0" data-k="t2_0"><span class="box"></span><span class="tx"><b>点的三面投影 6 题</b><em>三线自查全对：a′a 竖、a′a″ 横、距离相等</em></span></label>
+<label class="task" for="t2_1"><input type="checkbox" id="t2_1" data-k="t2_1"><span class="box"></span><span class="tx"><b>判断直线位置 10 条（平行／垂直／一般）</b><em>错不超过 1 条</em></span></label>
+<label class="task" for="t2_2"><input type="checkbox" id="t2_2" data-k="t2_2"><span class="box"></span><span class="tx"><b>直角三角形法求实长 4 题</b><em>量出来的实长和算出来的差 < 1 mm</em></span></label>
+<label class="task" for="t2_3"><input type="checkbox" id="t2_3" data-k="t2_3"><span class="box"></span><span class="tx"><b>照图 4-1 抄三遍</b><em>能不看图说出：一条直角边是投影，另一条是坐标差</em></span></label>
+<label class="task" for="t2_4"><input type="checkbox" id="t2_4" data-k="t2_4"><span class="box"></span><span class="tx"><b>错题本：每道错题写一句话“正确做法”</b><em>写不出＝还没懂，回去看那节</em></span></label></section>
+<section class="card day" data-day="3"><div class="dhead"><span class="dn">D3</span><span class="dd">12/03 周三</span></div><h3>平面（积聚性是一切捷径）</h3><label class="task" for="t3_0"><input type="checkbox" id="t3_0" data-k="t3_0"><span class="box"></span><span class="tx"><b>背平面三种位置 + 积聚性规律</b><em>看到“聚成一条线”就知道是垂直面</em></span></label>
+<label class="task" for="t3_1"><input type="checkbox" id="t3_1" data-k="t3_1"><span class="box"></span><span class="tx"><b>平面内取点／取线 5 题（辅助线法）</b><em>换一条辅助线重做，结果必须在同一点</em></span></label>
+<label class="task" for="t3_2"><input type="checkbox" id="t3_2" data-k="t3_2"><span class="box"></span><span class="tx"><b>直线与平面平行、两平面平行 3 题</b><em>能说出判定条件</em></span></label>
+<label class="task" for="t3_3"><input type="checkbox" id="t3_3" data-k="t3_3"><span class="box"></span><span class="tx"><b>照图 5-1 抄三遍</b><em>过 k 作辅助线这个动作要变成本能</em></span></label>
+<label class="task" for="t3_4"><input type="checkbox" id="t3_4" data-k="t3_4"><span class="box"></span><span class="tx"><b>错题本回炉</b><em>昨天错的今天重画一遍</em></span></label></section>
+<section class="card day" data-day="4"><div class="dhead"><span class="dn">D4</span><span class="dd">12/04 周四</span></div><h3>换面法（全天只干这一件事）</h3><label class="task" for="t4_0"><input type="checkbox" id="t4_0" data-k="t4_0"><span class="box"></span><span class="tx"><b>背两条铁律 + “距离相等”规律</b><em>能默写口诀：垂直新轴、距离相等</em></span></label>
+<label class="task" for="t4_1"><input type="checkbox" id="t4_1" data-k="t4_1"><span class="box"></span><span class="tx"><b>点的换面 6 题</b><em>新投影到新轴距离＝旧投影到旧轴距离，全对</em></span></label>
+<label class="task" for="t4_2"><input type="checkbox" id="t4_2" data-k="t4_2"><span class="box"></span><span class="tx"><b>直线换面求实长 4 题（图 6-1）</b><em>实长 + 真实倾角都量出来</em></span></label>
+<label class="task" for="t4_3"><input type="checkbox" id="t4_3" data-k="t4_3"><span class="box"></span><span class="tx"><b>两次换面求垂直（线聚成点）2 题</b><em>能画到“一个点”为止</em></span></label>
+<label class="task" for="t4_4"><input type="checkbox" id="t4_4" data-k="t4_4"><span class="box"></span><span class="tx"><b>听音频 03 + 默写口诀</b><em>四种用法各自几次换面，不许错</em></span></label>
+<label class="task" for="t4_5"><input type="checkbox" id="t4_5" data-k="t4_5"><span class="box"></span><span class="tx"><b>照图 6-1 抄三遍</b><em>新轴位置画对，不画反</em></span></label></section>
+<section class="card day" data-day="5"><div class="dhead"><span class="dn">D5</span><span class="dd">12/05 周五</span></div><h3>交点、垂线、距离</h3><label class="task" for="t5_0"><input type="checkbox" id="t5_0" data-k="t5_0"><span class="box"></span><span class="tx"><b>铅垂面法求交点 4 题（图 7-1）</b><em>交点两个投影都落在线上</em></span></label>
+<label class="task" for="t5_1"><input type="checkbox" id="t5_1" data-k="t5_1"><span class="box"></span><span class="tx"><b>一般位置直线与平面求交点 3 题</b><em>四步：作辅助面→求交线→求交点→判可见</em></span></label>
+<label class="task" for="t5_2"><input type="checkbox" id="t5_2" data-k="t5_2"><span class="box"></span><span class="tx"><b>过点作平面垂线 + 求距离 3 题</b><em>水平投影⊥水平线、正面投影⊥正平线</em></span></label>
+<label class="task" for="t5_3"><input type="checkbox" id="t5_3" data-k="t5_3"><span class="box"></span><span class="tx"><b>可见性专项 5 题</b><em>用重影点比较远近，虚线段画对</em></span></label>
+<label class="task" for="t5_4"><input type="checkbox" id="t5_4" data-k="t5_4"><span class="box"></span><span class="tx"><b>错题本回炉</b><em>把 D2–D5 的错题扫一遍</em></span></label></section>
+<section class="card day" data-day="6"><div class="dhead"><span class="dn">D6</span><span class="dd">12/06 周六</span></div><h3>截交线（选择题送分）</h3><label class="task" for="t6_0"><input type="checkbox" id="t6_0" data-k="t6_0"><span class="box"></span><span class="tx"><b>背三类截交表：圆柱 3 种／圆锥 5 种／球 1 种</b><em>合上书能全说出来</em></span></label>
+<label class="task" for="t6_1"><input type="checkbox" id="t6_1" data-k="t6_1"><span class="box"></span><span class="tx"><b>圆柱截交 4 题（图 9-1）</b><em>椭圆长短轴会算：短轴 = 2r×斜率</em></span></label>
+<label class="task" for="t6_2"><input type="checkbox" id="t6_2" data-k="t6_2"><span class="box"></span><span class="tx"><b>圆锥截交 3 题</b><em>五种情况各画一张草图，标出为什么</em></span></label>
+<label class="task" for="t6_3"><input type="checkbox" id="t6_3" data-k="t6_3"><span class="box"></span><span class="tx"><b>球截交 2 题</b><em>记住：任何位置切都是圆</em></span></label>
+<label class="task" for="t6_4"><input type="checkbox" id="t6_4" data-k="t6_4"><span class="box"></span><span class="tx"><b>错题本回炉</b><em>截交线错的多半是特殊点没找</em></span></label></section>
+<section class="card day" data-day="7"><div class="dhead"><span class="dn">D7</span><span class="dd">12/07 周日</span></div><h3>相贯线 + 全真模拟</h3><label class="task" for="t7_0"><input type="checkbox" id="t7_0" data-k="t7_0"><span class="box"></span><span class="tx"><b>两圆柱正交相贯 3 题（图 10-1）</b><em>能说出哪个投影是白给的</em></span></label>
+<label class="task" for="t7_1"><input type="checkbox" id="t7_1" data-k="t7_1"><span class="box"></span><span class="tx"><b>圆柱与球、圆锥与圆柱 各 1 题</b><em>没积聚性就用辅助平面法</em></span></label>
+<label class="task" for="t7_2"><input type="checkbox" id="t7_2" data-k="t7_2"><span class="box"></span><span class="tx"><b>限时 90 分钟做 12 道自测题（题库页）</b><em>不翻书、不看答案、不空题</em></span></label>
+<label class="task" for="t7_3"><input type="checkbox" id="t7_3" data-k="t7_3"><span class="box"></span><span class="tx"><b>对答案 + 标出错题</b><em>错题按“概念／作图／粗心”分类</em></span></label>
+<label class="task" for="t7_4"><input type="checkbox" id="t7_4" data-k="t7_4"><span class="box"></span><span class="tx"><b>速读轴测与展开（只记结论）</b><em>斜二测 Y 方向乘 0.5，别忘</em></span></label></section>
+<section class="card day" data-day="8"><div class="dhead"><span class="dn">D8</span><span class="dd">12/08 周一</span></div><h3>回炉 + 收工（今天不学新的）</h3><label class="task" for="t8_0"><input type="checkbox" id="t8_0" data-k="t8_0"><span class="box"></span><span class="tx"><b>只重画错题，一题不落</b><em>每道错题旁边写一句“我错在哪”</em></span></label>
+<label class="task" for="t8_1"><input type="checkbox" id="t8_1" data-k="t8_1"><span class="box"></span><span class="tx"><b>默写一页速查（速查页 8 条）</b><em>错一条抄三遍</em></span></label>
+<label class="task" for="t8_2"><input type="checkbox" id="t8_2" data-k="t8_2"><span class="box"></span><span class="tx"><b>口述考场 90 分钟怎么分配</b><em>3 分钟通卷 → 35 分钟稳的 → 35 分钟半会 → 15 分钟抢分 → 5 分钟自检</em></span></label>
+<label class="task" for="t8_3"><input type="checkbox" id="t8_3" data-k="t8_3"><span class="box"></span><span class="tx"><b>准备工具：铅笔 2 支、直尺、三角板、圆规、橡皮</b><em>圆规最容易忘，搬距离全靠它</em></span></label>
+<label class="task" for="t8_4"><input type="checkbox" id="t8_4" data-k="t8_4"><span class="box"></span><span class="tx"><b>22:30 前上床</b><em>今晚熬夜＝明天丢 10 分</em></span></label></section>
+</div>
+<div class="pane" id="p-quiz">
+ <h2>12 道自测题</h2>
+ <p class="lead">先自己写，写完再点“看答案”。D7 限时 90 分钟做一遍。</p>
+ <div class="card qa"><div class="q"><span class="qn">1</span>已知点 A(30, 20, 40)，求三面投影，并写出 A 到三个投影面的距离。</div><details><summary>看答案</summary><div class="ans">a′ 在原点右 30、上 40；a 在右 30、下 20；a″ 在最右区、横 20、上 40。<br>到 W 面 = x = 30，到 V 面 = y = 20，到 H 面 = z = 40。<br><b>自查：</b>a′a 竖直线、a′a″ 水平线、a 到横轴 20 ＝ a″ 到竖轴 20。</div></details></div>
+<div class="card qa"><div class="q"><span class="qn">2</span>a(20,10)、b(20,60)、a′(20,30)、b′(20,70)，AB 是什么位置直线？实长在哪？</div><details><summary>看答案</summary><div class="ans"><b>侧平线（平行 W 面）。</b><br>ab 是竖直线（平行 OY<sub>H</sub>）、a′b′ 是竖直线（平行 OZ）——两投影都平行轴，正是侧平线特征。<br>实长在 a″b″ 上，要补画 W 投影才量得到。这条线反映 α 和 β，不反映 γ。</div></details></div>
+<div class="card qa"><div class="q"><span class="qn">3</span>A(0,0,0)、B(60,40,30)，求实长及 α、β、γ（一位小数）。</div><details><summary>看答案</summary><div class="ans">实长 = √(60²+40²+30²) = √6100 ≈ <b>78.1</b><br>α = arctan(30/72.1) ≈ <b>22.6°</b>（与 H 面）<br>β = arctan(40/67.1) ≈ <b>30.8°</b>（与 V 面）<br>γ = arctan(60/50) ≈ <b>50.2°</b>（与 W 面）<br><b>自检：</b>sin²α+sin²β+sin²γ = 0.148+0.262+0.590 ≈ 1.00 ✓</div></details></div>
+<div class="card qa"><div class="q"><span class="qn">4</span>AB：a(10,20)、b(60,50)、a′(10,20)、b′(60,50)；CD：c(10,50)、d(60,20)、c′(10,60)、d′(60,30)。判断 AB 与 CD 的相对位置。</div><details><summary>看答案</summary><div class="ans"><b>交叉（异面）。</b><br>H 投影里两线交在 x=35（y 都是 35）；但投到 V 面：AB 在 x=35 处 z=35，CD 在 x=35 处 z=45，两个“交点”不重合 → 不符合点的投影规律 → 交叉。<br>该处是一对重影点，CD 在上（z 大），V 投影中 CD 可见。</div></details></div>
+<div class="card qa"><div class="q"><span class="qn">5</span>△ABC 两投影已知，k 在 △abc 内，求 k′。写出步骤。</div><details><summary>看答案</summary><div class="ans">① 过 k 任作直线，与 ab 交于 1、与 bc 交于 2；<br>② 1、2 引投影连线到 V 面，落在对应边上得 1′、2′；<br>③ 连 1′2′；<br>④ 从 k 向上引竖直线，与 1′2′ 的交点即 k′。<br><b>自检：</b>换一条辅助线重做，k′ 必须落在同一点。</div></details></div>
+<div class="card qa"><div class="q"><span class="qn">6</span>已知 ab = 50、两端点高度差 Δz = 30，用换面法求实长并说明新轴怎么画。</div><details><summary>看答案</summary><div class="ans">实长 = √(50²+30²) ≈ <b>58.3</b>，与新轴夹角 α = arctan(30/50) ≈ <b>31.0°</b><br>在 H 区外侧画一条<b>平行于 ab</b> 的新轴 O₁X₁；把 a′、b′ 到旧轴的距离垂直新轴搬过去，得 a₁′、b₁′（与新轴分居两侧）。a₁′b₁′ 就是实长。</div></details></div>
+<div class="card qa"><div class="q"><span class="qn">7</span>铅垂面 P 的 H 投影积聚成一条线，直线 EF 穿过它，怎么求交点？</div><details><summary>看答案</summary><div class="ans">① 交点的 H 投影 = ef 与积聚线的交点 k（直接看出来）；<br>② 从 k 引投影连线到 V 面，与 e′f′ 的交点即 k′；<br>③ 以 k 为界用重影点比较前后，近的画粗实线、远的画虚线。</div></details></div>
+<div class="card qa"><div class="q"><span class="qn">8</span>一般位置直线 EF 与一般位置平面 △ABC 求交点，写出完整方法。</div><details><summary>看答案</summary><div class="ans"><b>辅助平面法四步：</b><br>① 过 EF 作铅垂面 Q（H 投影就是 ef 本身）；<br>② Q 与 △ABC 求交线 1–2：1 = ef∩ab，2 = ef∩ac，投到 V 得 1′2′；<br>③ 1′2′ ∩ e′f′ = k′，再引连线到 ef 得 k；<br>④ 判可见性，分段画实线／虚线。<br><b>关键：</b>辅助面必须有积聚性。</div></details></div>
+<div class="card qa"><div class="q"><span class="qn">9</span>过点 K 作 △ABC 的垂线，关键规则是什么？</div><details><summary>看答案</summary><div class="ans">垂线的<b>水平投影 ⊥ 平面内水平线</b>的水平投影；<br>垂线的<b>正面投影 ⊥ 平面内正平线</b>的正面投影。<br>步骤：先在平面内作水平线、正平线，再分别过 k、k′ 作它们的垂线。<br>要垂足就再求垂线与平面的交点；要距离就求点与垂足之间线段的实长。</div></details></div>
+<div class="card qa"><div class="q"><span class="qn">10</span>圆柱被截平面截切，写出三种情况的截交线形状。</div><details><summary>看答案</summary><div class="ans">① 截平面 <b>⊥ 轴线</b> → <b>圆</b><br>② 截平面 <b>倾斜于轴线</b> → <b>椭圆</b><br>③ 截平面 <b>∥ 轴线</b> → <b>两条素线</b>（矩形）<br>补充：W 投影椭圆的竖直半轴 = r × 斜线斜率。</div></details></div>
+<div class="card qa"><div class="q"><span class="qn">11</span>两圆柱正交相贯（小圆柱铅垂、大圆柱侧垂），哪个投影是“白给”的？</div><details><summary>看答案</summary><div class="ans"><b>H 投影和 W 投影都是白给的。</b><br>小圆柱轴线铅垂 → H 面积聚成圆，相贯线就在这个圆上；<br>大圆柱轴线侧垂 → W 面积聚成圆，相贯线就在这个圆上。<br>只需要画 V 投影：取点 → 投 x → 从 W 圆上取 z → 光滑连线。</div></details></div>
+<div class="card qa"><div class="q"><span class="qn">12</span>给你两个视图要补第三个视图，通用检查清单是什么？</div><details><summary>看答案</summary><div class="ans">① <b>长对正</b>：主视与俯视的每条竖线对齐；<br>② <b>高平齐</b>：主视与左视的每条横线对齐；<br>③ <b>宽相等</b>：45° 线把俯视深度搬到左视，逐特征点核；<br>④ <b>线框闭合</b>：每个封闭线框都要在另两视图找到对应。<br>漏画高发区：台阶、槽、孔、斜面；还有看不见的孔（虚线）、相贯线、截交线、中心线。</div></details></div>
+</div>
+<div class="pane" id="p-fig">
+ <h2>图解 10 张</h2>
+ <p class="lead">手绘风格矢量图，可双指放大细看。对着图抄三遍，比看十遍讲解有用。</p>
+ <div class="card fig"><div class="ft">图1-1　三投影面体系（墙角）</div><div class="svgbox"><svg viewBox="0 0 600 350" xmlns="http://www.w3.org/2000/svg" role="img"><polygon points="200.0,210.0 368.0,210.0 368.0,58.0 200.0,58.0" fill="#f6f2e9" stroke="#333" stroke-width="1.4" stroke-linejoin="round"/>
+<polygon points="200.0,210.0 368.0,210.0 442.0,268.0 274.0,268.0" fill="#eef2f6" stroke="#333" stroke-width="1.4" stroke-linejoin="round"/>
+<polygon points="200.0,210.0 274.0,268.0 274.0,116.0 200.0,58.0" fill="#f2f6ee" stroke="#333" stroke-width="1.4" stroke-linejoin="round"/>
+<line x1="341.2" y1="155.4" x2="304.2" y2="126.4" stroke="#111" stroke-width="1" stroke-linecap="round" stroke-dasharray="4 3"/>
+<line x1="341.2" y1="155.4" x2="341.2" y2="239.0" stroke="#111" stroke-width="1" stroke-linecap="round" stroke-dasharray="4 3"/>
+<line x1="341.2" y1="155.4" x2="237.0" y2="155.4" stroke="#111" stroke-width="1" stroke-linecap="round" stroke-dasharray="4 3"/>
+<circle cx="341.2" cy="155.4" r="3.4" fill="#111"/>
+<circle cx="304.2" cy="126.4" r="2.9" fill="#111"/>
+<circle cx="341.2" cy="239.0" r="2.9" fill="#111"/>
+<circle cx="237.0" cy="155.4" r="2.9" fill="#111"/>
+<text x="353.2" y="147.4" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="15" fill="#111" text-anchor="middle" font-weight="700">A</text>
+<text x="318.2" y="130.4" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="15" fill="#111" text-anchor="start">a′</text>
+<text x="355.2" y="243.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="15" fill="#111" text-anchor="start">a</text>
+<text x="223.0" y="147.4" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="15" fill="#111" text-anchor="end">a″</text>
+<text x="284.0" y="134.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="15" fill="#111" text-anchor="middle" font-weight="700">V 面</text>
+<text x="324.7" y="241.9" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="15" fill="#111" text-anchor="middle" font-weight="700">H 面</text>
+<text x="240.7" y="165.9" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="15" fill="#111" text-anchor="middle" font-weight="700">W 面</text>
+<line x1="200.0" y1="210.0" x2="342.0" y2="216.0" stroke="#111" stroke-width="1.2" stroke-linecap="round"/>
+<line x1="200.0" y1="210.0" x2="200.0" y2="36.0" stroke="#111" stroke-width="1.2" stroke-linecap="round"/>
+<line x1="200.0" y1="210.0" x2="284.0" y2="276.0" stroke="#111" stroke-width="1.2" stroke-linecap="round"/>
+<text x="380.0" y="222.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="14" fill="#111" text-anchor="middle" font-style="italic">X</text>
+<text x="186.0" y="42.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="14" fill="#111" text-anchor="middle" font-style="italic">Z</text>
+<text x="288.0" y="282.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="14" fill="#111" text-anchor="middle" font-style="italic">Y</text></svg></div></div>
+<div class="card fig"><div class="ft">图1-2　展开后的三视图 + 45° 线</div><div class="svgbox"><svg viewBox="0 0 600 380" xmlns="http://www.w3.org/2000/svg" role="img"><polygon points="150.0,200.0 370.0,200.0 370.0,30.0 150.0,30.0" fill="#faf7f0" stroke="#333" stroke-width="1.4" stroke-linejoin="round"/>
+<polygon points="150.0,200.0 370.0,200.0 370.0,310.0 150.0,310.0" fill="#f4f7fa" stroke="#333" stroke-width="1.4" stroke-linejoin="round"/>
+<polygon points="370.0,200.0 480.0,200.0 480.0,30.0 370.0,30.0" fill="#f4f9f2" stroke="#333" stroke-width="1.4" stroke-linejoin="round"/>
+<text x="260.0" y="115.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="15" fill="#111" text-anchor="middle">V 面投影（主视图）</text>
+<text x="260.0" y="255.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="15" fill="#111" text-anchor="middle">H 面投影（俯视图）</text>
+<text x="425.0" y="115.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="14" fill="#111" text-anchor="middle">W 面投影</text>
+<text x="425.0" y="135.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="14" fill="#111" text-anchor="middle">（左视图）</text>
+<line x1="370.0" y1="200.0" x2="480.0" y2="310.0" stroke="#b3261e" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="6 4"/>
+<text x="474.0" y="302.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="13" fill="#b3261e" text-anchor="end">45°线</text>
+<circle cx="212.0" cy="104.0" r="2.9" fill="#111"/>
+<circle cx="212.0" cy="274.0" r="2.9" fill="#111"/>
+<circle cx="444.0" cy="104.0" r="2.9" fill="#111"/>
+<line x1="212.0" y1="104.0" x2="212.0" y2="274.0" stroke="#0b5f8a" stroke-width="1" stroke-linecap="round" stroke-dasharray="3 3"/>
+<line x1="212.0" y1="104.0" x2="444.0" y2="104.0" stroke="#0b5f8a" stroke-width="1" stroke-linecap="round" stroke-dasharray="3 3"/>
+<line x1="212.0" y1="274.0" x2="444.0" y2="274.0" stroke="#0b5f8a" stroke-width="1" stroke-linecap="round" stroke-dasharray="3 3"/>
+<line x1="444.0" y1="274.0" x2="444.0" y2="104.0" stroke="#0b5f8a" stroke-width="1" stroke-linecap="round" stroke-dasharray="3 3"/>
+<text x="204.0" y="96.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="14" fill="#111" text-anchor="end">a′</text>
+<text x="204.0" y="288.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="14" fill="#111" text-anchor="end">a</text>
+<text x="452.0" y="96.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="14" fill="#111" text-anchor="start">a″</text>
+<text x="260.0" y="20.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="13" fill="#0b5f8a" text-anchor="middle">长对正：主视图与俯视图左右对齐（x 相同）</text>
+<text x="154.0" y="115.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="13" fill="#0b5f8a" text-anchor="start">高平齐 ←</text>
+<text x="484.0" y="186.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="13" fill="#b3261e" text-anchor="start">宽相等</text>
+<line x1="150.0" y1="200.0" x2="500.0" y2="200.0" stroke="#111" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="150.0" y1="10.0" x2="150.0" y2="326.0" stroke="#111" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="370.0" y1="10.0" x2="370.0" y2="326.0" stroke="#888" stroke-width="1.0" stroke-linecap="round" stroke-dasharray="1 3"/>
+<text x="506.0" y="214.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="13" fill="#111" text-anchor="middle" font-style="italic">X</text>
+<text x="136.0" y="6.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="13" fill="#111" text-anchor="middle" font-style="italic">Z</text>
+<text x="136.0" y="324.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="13" fill="#111" text-anchor="middle" font-style="italic">Y</text></svg></div></div>
+<div class="card fig"><div class="ft">图1-3　点的三面投影怎么画</div><div class="svgbox"><svg viewBox="0 0 600 360" xmlns="http://www.w3.org/2000/svg" role="img"><polygon points="200.0,240.0 410.0,240.0 410.0,68.0 200.0,68.0" fill="#fffdf8" stroke="#666" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="200.0,240.0 410.0,240.0 410.0,336.0 200.0,336.0" fill="#f8fbfd" stroke="#666" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="410.0,240.0 506.0,240.0 506.0,68.0 410.0,68.0" fill="#f8fdf8" stroke="#666" stroke-width="1.2" stroke-linejoin="round"/>
+<circle cx="270.0" cy="190.0" r="3.2" fill="#111"/>
+<circle cx="270.0" cy="285.0" r="3.2" fill="#111"/>
+<circle cx="455.0" cy="190.0" r="3.2" fill="#111"/>
+<line x1="270.0" y1="190.0" x2="270.0" y2="285.0" stroke="#b3261e" stroke-width="1" stroke-linecap="round" stroke-dasharray="5 4"/>
+<line x1="270.0" y1="190.0" x2="455.0" y2="190.0" stroke="#b3261e" stroke-width="1" stroke-linecap="round" stroke-dasharray="5 4"/>
+<line x1="270.0" y1="285.0" x2="455.0" y2="285.0" stroke="#b3261e" stroke-width="1" stroke-linecap="round" stroke-dasharray="5 4"/>
+<line x1="455.0" y1="285.0" x2="455.0" y2="190.0" stroke="#b3261e" stroke-width="1" stroke-linecap="round" stroke-dasharray="5 4"/>
+<line x1="410.0" y1="240.0" x2="506.0" y2="336.0" stroke="#0b5f8a" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="6 4"/>
+<line x1="200.0" y1="240.0" x2="524.0" y2="240.0" stroke="#111" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="200.0" y1="50.0" x2="200.0" y2="348.0" stroke="#111" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="410.0" y1="50.0" x2="410.0" y2="348.0" stroke="#999" stroke-width="1.0" stroke-linecap="round" stroke-dasharray="1 3"/>
+<text x="279.0" y="181.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="15" fill="#111" text-anchor="start" font-weight="700">a′</text>
+<text x="279.0" y="300.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="15" fill="#111" text-anchor="start" font-weight="700">a</text>
+<text x="464.0" y="181.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="15" fill="#111" text-anchor="start" font-weight="700">a″</text>
+<line x1="270.0" y1="240.0" x2="270.0" y2="190.0" stroke="#888" stroke-width="0.8" stroke-linecap="round" stroke-dasharray="2 3"/>
+<text x="264.0" y="215.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="12.5" fill="#555" text-anchor="end">z=50</text>
+<text x="276.0" y="262.5" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="12.5" fill="#555" text-anchor="start">y=45</text>
+<line x1="270.0" y1="332.0" x2="270.0" y2="293.0" stroke="#888" stroke-width="0.8" stroke-linecap="round" stroke-dasharray="2 3"/>
+<text x="235.0" y="234.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="12.5" fill="#555" text-anchor="middle">x=70</text>
+<line x1="200.0" y1="344.0" x2="270.0" y2="344.0" stroke="#888" stroke-width="0.8" stroke-linecap="round" stroke-dasharray="2 3"/>
+<text x="208.0" y="60.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="13" fill="#111" text-anchor="start" font-style="italic">Z</text>
+<text x="528.0" y="234.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="13" fill="#111" text-anchor="start" font-style="italic">X</text>
+<text x="186.0" y="346.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="13" fill="#111" text-anchor="end" font-style="italic">Y</text>
+<text x="502.0" y="326.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="12.5" fill="#0b5f8a" text-anchor="end">45°</text></svg></div></div>
+<div class="card fig"><div class="ft">图4-1　直角三角形法求真长</div><div class="svgbox"><svg viewBox="0 0 560 470" xmlns="http://www.w3.org/2000/svg" role="img"><line x1="140.0" y1="240.0" x2="430.0" y2="240.0" stroke="#111" stroke-width="1.4" stroke-linecap="round"/>
+<text x="436.0" y="245.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="14" fill="#111" text-anchor="start" font-style="italic">X</text>
+<line x1="120.0" y1="170.0" x2="120.0" y2="370.0" stroke="#aaa" stroke-width="1.0" stroke-linecap="round" stroke-dasharray="1 3"/>
+<line x1="206.0" y1="210.0" x2="206.0" y2="264.0" stroke="#888" stroke-width="0.9" stroke-linecap="round" stroke-dasharray="4 3"/>
+<line x1="326.0" y1="162.0" x2="326.0" y2="336.0" stroke="#888" stroke-width="0.9" stroke-linecap="round" stroke-dasharray="4 3"/>
+<line x1="206.0" y1="210.0" x2="326.0" y2="162.0" stroke="#111" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="#111"/>
+<line x1="206.0" y1="264.0" x2="326.0" y2="336.0" stroke="#111" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="#111"/>
+<circle cx="206.0" cy="210.0" r="2.9" fill="#111"/>
+<circle cx="326.0" cy="162.0" r="2.9" fill="#111"/>
+<circle cx="206.0" cy="264.0" r="2.9" fill="#111"/>
+<circle cx="326.0" cy="336.0" r="2.9" fill="#111"/>
+<text x="196.0" y="204.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="15" fill="#111" text-anchor="end" font-weight="700">a′</text>
+<text x="336.0" y="156.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="15" fill="#111" text-anchor="start" font-weight="700">b′</text>
+<text x="196.0" y="278.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="15" fill="#111" text-anchor="end" font-weight="700">a</text>
+<text x="336.0" y="350.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="15" fill="#111" text-anchor="start" font-weight="700">b</text>
+<text x="300.0" y="232.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="13" fill="#555" text-anchor="middle">H 面投影 ab（量得 140）</text>
+<text x="300.0" y="188.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="13" fill="#555" text-anchor="middle">V 面投影 a′b′</text>
+<line x1="326.0" y1="336.0" x2="301.3" y2="377.2" stroke="#b3261e" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="6 4"/>
+<line x1="206.0" y1="264.0" x2="301.3" y2="377.2" stroke="#111" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="#b3261e"/>
+<circle cx="301.3" cy="377.2" r="3.2" fill="#b3261e"/>
+<text x="287.3" y="393.2" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="14" fill="#b3261e" text-anchor="end" font-weight="700">B₀</text>
+<text x="325.7" y="352.6" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="12.5" fill="#b3261e" text-anchor="start">Δz=40</text>
+<text x="259.7" y="342.6" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="13.5" fill="#b3261e" text-anchor="start" font-weight="700">实长 148</text>
+<polyline points="314.9,329.3 308.2,340.5 319.3,347.1" fill="none" stroke="#b3261e" stroke-width="1.0" stroke-linejoin="round"/>
+<path d="M255.7,293.8 A58.0,58.0 0 0 1 243.4,308.4" fill="none" stroke="#b3261e" stroke-width="1.2"/>
+<text x="263.9" y="318.3" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="13" fill="#b3261e" text-anchor="middle" font-weight="700">α=18.9°</text></svg></div></div>
+<div class="card fig"><div class="ft">图4-2　直角投影定理</div><div class="svgbox"><svg viewBox="0 0 520 500" xmlns="http://www.w3.org/2000/svg" role="img"><line x1="150.0" y1="300.0" x2="470.0" y2="300.0" stroke="#111" stroke-width="1.3" stroke-linecap="round"/>
+<text x="476.0" y="305.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="13" fill="#111" text-anchor="start" font-style="italic">X</text>
+<line x1="150.0" y1="275.0" x2="150.0" y2="470.0" stroke="#aaa" stroke-width="1.0" stroke-linecap="round" stroke-dasharray="1 3"/>
+<text x="150.0" y="288.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="12" fill="#666" text-anchor="end">O</text>
+<line x1="200.0" y1="320.0" x2="300.0" y2="350.0" stroke="#111" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="300.0" y1="350.0" x2="270.0" y2="450.0" stroke="#111" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="200.0" y1="270.0" x2="300.0" y2="270.0" stroke="#0b5f8a" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="300.0" y1="270.0" x2="270.0" y2="290.0" stroke="#0b5f8a" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="200.0" y1="320.0" x2="200.0" y2="270.0" stroke="#888" stroke-width="0.9" stroke-linecap="round" stroke-dasharray="4 3"/>
+<line x1="300.0" y1="350.0" x2="300.0" y2="270.0" stroke="#888" stroke-width="0.9" stroke-linecap="round" stroke-dasharray="4 3"/>
+<line x1="270.0" y1="450.0" x2="270.0" y2="290.0" stroke="#888" stroke-width="0.9" stroke-linecap="round" stroke-dasharray="4 3"/>
+<circle cx="200.0" cy="320.0" r="2.9" fill="#111"/>
+<circle cx="300.0" cy="350.0" r="2.9" fill="#111"/>
+<circle cx="270.0" cy="450.0" r="2.9" fill="#111"/>
+<text x="192.0" y="334.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="14" fill="#111" text-anchor="end" font-weight="700">a</text>
+<text x="308.0" y="364.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="14" fill="#111" text-anchor="start" font-weight="700">b</text>
+<text x="262.0" y="454.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="14" fill="#111" text-anchor="end" font-weight="700">c</text>
+<text x="192.0" y="264.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="14" fill="#0b5f8a" text-anchor="end" font-weight="700">a′</text>
+<text x="306.0" y="262.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="14" fill="#0b5f8a" text-anchor="start" font-weight="700">b′</text>
+<text x="276.0" y="302.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="14" fill="#0b5f8a" text-anchor="start" font-weight="700">c′</text>
+<polyline points="286.6,346.0 282.6,359.4 296.0,363.4" fill="none" stroke="#2e6b30" stroke-width="1.0" stroke-linejoin="round"/>
+<text x="390.0" y="405.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="14" fill="#2e6b30" text-anchor="start" font-weight="700">H 投影：ab ⊥ bc ✓</text>
+<text x="330.0" y="245.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="14" fill="#0b5f8a" text-anchor="start" font-weight="700">V 投影：a′b′ 与 b′c′ 不垂直 ✗</text>
+<text x="380.0" y="322.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="13" fill="#555" text-anchor="start">AB 是水平线（a′b′ ∥ OX）</text></svg></div></div>
+<div class="card fig"><div class="ft">图5-1　平面内取点（辅助线法）</div><div class="svgbox"><svg viewBox="0 0 560 470" xmlns="http://www.w3.org/2000/svg" role="img"><line x1="180.0" y1="430.0" x2="460.0" y2="430.0" stroke="#111" stroke-width="1.2" stroke-linecap="round"/>
+<line x1="180.0" y1="300.0" x2="180.0" y2="190.0" stroke="#111" stroke-width="1.2" stroke-linecap="round"/>
+<text x="465.0" y="435.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="12" fill="#111" text-anchor="start" font-style="italic">X</text>
+<polygon points="220.0,300.0 380.0,340.0 320.0,420.0" fill="none" stroke="#111" stroke-width="1.7" stroke-linejoin="round"/>
+<polygon points="220.0,190.0 380.0,150.0 320.0,260.0" fill="none" stroke="#111" stroke-width="1.7" stroke-linejoin="round"/>
+<circle cx="220.0" cy="300.0" r="2.9" fill="#111"/>
+<circle cx="380.0" cy="340.0" r="2.9" fill="#111"/>
+<circle cx="320.0" cy="420.0" r="2.9" fill="#111"/>
+<circle cx="220.0" cy="190.0" r="2.9" fill="#111"/>
+<circle cx="380.0" cy="150.0" r="2.9" fill="#111"/>
+<circle cx="320.0" cy="260.0" r="2.9" fill="#111"/>
+<text x="211.0" y="304.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="14" fill="#111" text-anchor="end">a</text>
+<text x="389.0" y="344.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="14" fill="#111" text-anchor="start">b</text>
+<text x="320.0" y="438.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="14" fill="#111" text-anchor="middle">c</text>
+<text x="211.0" y="184.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="14" fill="#111" text-anchor="end">a′</text>
+<text x="389.0" y="144.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="14" fill="#111" text-anchor="start">b′</text>
+<text x="330.0" y="262.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="14" fill="#111" text-anchor="start">c′</text>
+<line x1="247.8" y1="306.9" x2="325.1" y2="413.2" stroke="#b3261e" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="6 4"/>
+<line x1="247.8" y1="183.1" x2="325.1" y2="250.7" stroke="#b3261e" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="6 4"/>
+<line x1="247.8" y1="306.9" x2="247.8" y2="183.1" stroke="#888" stroke-width="0.9" stroke-linecap="round" stroke-dasharray="4 3"/>
+<line x1="325.1" y1="413.2" x2="325.1" y2="250.7" stroke="#888" stroke-width="0.9" stroke-linecap="round" stroke-dasharray="4 3"/>
+<line x1="290.0" y1="365.0" x2="290.0" y2="220.0" stroke="#2e6b30" stroke-width="1.1" stroke-linecap="round" stroke-dasharray="3 3"/>
+<circle cx="247.8" cy="306.9" r="2.6" fill="#b3261e"/>
+<circle cx="325.1" cy="413.2" r="2.6" fill="#b3261e"/>
+<circle cx="290.0" cy="365.0" r="3.2" fill="#2e6b30"/>
+<circle cx="290.0" cy="220.0" r="3.2" fill="#fff" stroke="#2e6b30" stroke-width="1.3"/>
+<text x="237.8" y="300.9" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="13" fill="#b3261e" text-anchor="end" font-weight="700">1</text>
+<text x="335.1" y="417.2" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="13" fill="#b3261e" text-anchor="start" font-weight="700">2</text>
+<text x="237.8" y="179.1" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="13" fill="#b3261e" text-anchor="end" font-weight="700">1′</text>
+<text x="335.1" y="254.7" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="13" fill="#b3261e" text-anchor="start" font-weight="700">2′</text>
+<text x="300.0" y="371.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="13" fill="#2e6b30" text-anchor="start" font-weight="700">k（已知）</text>
+<text x="300.0" y="212.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="13" fill="#2e6b30" text-anchor="start" font-weight="700">k′（求）</text>
+<text x="330.0" y="380.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="12.5" fill="#b3261e" text-anchor="start">辅助线 1–2</text></svg></div></div>
+<div class="card fig"><div class="ft">图6-1　换面法求实长</div><div class="svgbox"><svg viewBox="0 0 560 480" xmlns="http://www.w3.org/2000/svg" role="img"><line x1="160.0" y1="250.0" x2="420.0" y2="250.0" stroke="#111" stroke-width="1.4" stroke-linecap="round"/>
+<text x="426.0" y="255.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="13" fill="#111" text-anchor="start" font-style="italic">X</text>
+<text x="150.0" y="254.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="12" fill="#666" text-anchor="end">O</text>
+<line x1="236.0" y1="220.0" x2="236.0" y2="274.0" stroke="#aaa" stroke-width="0.9" stroke-linecap="round" stroke-dasharray="4 3"/>
+<line x1="356.0" y1="172.0" x2="356.0" y2="346.0" stroke="#aaa" stroke-width="0.9" stroke-linecap="round" stroke-dasharray="4 3"/>
+<line x1="236.0" y1="220.0" x2="356.0" y2="172.0" stroke="#9a9a9a" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="5 3"/>
+<line x1="236.0" y1="274.0" x2="356.0" y2="346.0" stroke="#111" stroke-width="2.1" stroke-linecap="round"/>
+<circle cx="236.0" cy="220.0" r="2.4" fill="#9a9a9a"/>
+<circle cx="356.0" cy="172.0" r="2.4" fill="#9a9a9a"/>
+<circle cx="236.0" cy="274.0" r="2.9" fill="#111"/>
+<circle cx="356.0" cy="346.0" r="2.9" fill="#111"/>
+<text x="227.0" y="214.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="13.5" fill="#8a8a8a" text-anchor="end">a′</text>
+<text x="350.0" y="164.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="13.5" fill="#8a8a8a" text-anchor="end">b′</text>
+<text x="227.0" y="288.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="15" fill="#111" text-anchor="end" font-weight="700">a</text>
+<text x="365.0" y="358.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="15" fill="#111" text-anchor="start" font-weight="700">b</text>
+<line x1="170.0" y1="170.2" x2="427.2" y2="324.6" stroke="#b3261e" stroke-width="1.5" stroke-linecap="round"/>
+<text x="431.2" y="338.6" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="13" fill="#b3261e" text-anchor="start" font-weight="700">O₁X₁</text>
+<text x="367.2" y="368.6" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="12.5" fill="#b3261e" text-anchor="start">新轴 ∥ ab</text>
+<line x1="236.0" y1="274.0" x2="279.7" y2="201.1" stroke="#2e6b30" stroke-width="0.9" stroke-linecap="round" stroke-dasharray="4 3"/>
+<line x1="356.0" y1="346.0" x2="424.4" y2="232.0" stroke="#2e6b30" stroke-width="0.9" stroke-linecap="round" stroke-dasharray="4 3"/>
+<line x1="279.7" y1="201.1" x2="424.4" y2="232.0" stroke="#2e6b30" stroke-width="2.3" stroke-linecap="round"/>
+<circle cx="279.7" cy="201.1" r="3.2" fill="#2e6b30"/>
+<circle cx="424.4" cy="232.0" r="3.2" fill="#2e6b30"/>
+<text x="269.7" y="199.1" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="14" fill="#2e6b30" text-anchor="end" font-weight="700">a₁′</text>
+<text x="434.4" y="228.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="14" fill="#2e6b30" text-anchor="start" font-weight="700">b₁′</text>
+<text x="342.1" y="202.5" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="13.5" fill="#2e6b30" text-anchor="end" font-weight="700">实长</text>
+<path d="M330.6,212.0 A52.0,52.0 0 0 1 324.3,227.9" fill="none" stroke="#2e6b30" stroke-width="1.2"/>
+<text x="343.0" y="230.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="14" fill="#2e6b30" text-anchor="middle" font-weight="700">α</text>
+<polyline points="258.1,237.1 268.4,243.3 274.6,233.0" fill="none" stroke="#b3261e" stroke-width="1.0" stroke-linejoin="round"/>
+<text x="200.0" y="208.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="12.5" fill="#8a8a8a" text-anchor="start">旧 V 投影 a′b′（换面后作废，留作依据）</text></svg></div></div>
+<div class="card fig"><div class="ft">图7-1　铅垂面法求交点</div><div class="svgbox"><svg viewBox="0 0 570 470" xmlns="http://www.w3.org/2000/svg" role="img"><line x1="160.0" y1="250.0" x2="470.0" y2="250.0" stroke="#111" stroke-width="1.3" stroke-linecap="round"/>
+<text x="476.0" y="255.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="12" fill="#111" text-anchor="start" font-style="italic">X</text>
+<polygon points="210.0,300.0 390.0,330.0 310.0,430.0" fill="none" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="210.0,180.0 390.0,150.0 310.0,230.0" fill="none" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="180.0" y1="410.0" x2="420.0" y2="290.0" stroke="#111" stroke-width="1.9" stroke-linecap="round"/>
+<line x1="180.0" y1="220.0" x2="420.0" y2="160.0" stroke="#111" stroke-width="1.9" stroke-linecap="round"/>
+<circle cx="210.0" cy="300.0" r="2.9" fill="#111"/>
+<circle cx="390.0" cy="330.0" r="2.9" fill="#111"/>
+<circle cx="310.0" cy="430.0" r="2.9" fill="#111"/>
+<text x="201.0" y="304.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="14" fill="#111" text-anchor="end">a</text>
+<text x="399.0" y="334.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="14" fill="#111" text-anchor="start">b</text>
+<text x="310.0" y="448.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="14" fill="#111" text-anchor="middle">c</text>
+<text x="201.0" y="174.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="14" fill="#111" text-anchor="end">a′</text>
+<text x="399.0" y="146.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="14" fill="#111" text-anchor="start">b′</text>
+<text x="320.0" y="232.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="14" fill="#111" text-anchor="start">c′</text>
+<circle cx="210.0" cy="180.0" r="2.9" fill="#111"/>
+<circle cx="390.0" cy="150.0" r="2.9" fill="#111"/>
+<circle cx="310.0" cy="230.0" r="2.9" fill="#111"/>
+<circle cx="180.0" cy="410.0" r="2.9" fill="#111"/>
+<circle cx="420.0" cy="290.0" r="2.9" fill="#111"/>
+<text x="170.0" y="416.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="14" fill="#111" text-anchor="end">e</text>
+<text x="430.0" y="296.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="14" fill="#111" text-anchor="start">f</text>
+<text x="170.0" y="214.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="14" fill="#111" text-anchor="end">e′</text>
+<text x="430.0" y="154.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="14" fill="#111" text-anchor="start">f′</text>
+<circle cx="180.0" cy="220.0" r="2.4" fill="#111"/>
+<circle cx="420.0" cy="160.0" r="2.4" fill="#111"/>
+<line x1="262.8" y1="206.4" x2="352.5" y2="156.2" stroke="#b3261e" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="6 4"/>
+<line x1="262.8" y1="368.6" x2="262.8" y2="206.4" stroke="#999" stroke-width="0.9" stroke-linecap="round" stroke-dasharray="4 3"/>
+<line x1="352.5" y1="323.8" x2="352.5" y2="156.2" stroke="#999" stroke-width="0.9" stroke-linecap="round" stroke-dasharray="4 3"/>
+<line x1="285.8" y1="357.1" x2="285.8" y2="193.6" stroke="#2e6b30" stroke-width="1.0" stroke-linecap="round" stroke-dasharray="3 3"/>
+<circle cx="262.8" cy="368.6" r="2.8" fill="#b3261e"/>
+<circle cx="352.5" cy="323.8" r="2.8" fill="#b3261e"/>
+<circle cx="262.8" cy="206.4" r="2.6" fill="#b3261e"/>
+<circle cx="352.5" cy="156.2" r="2.6" fill="#b3261e"/>
+<circle cx="285.8" cy="357.1" r="3.4" fill="#2e6b30"/>
+<circle cx="285.8" cy="193.6" r="3.4" fill="#2e6b30"/>
+<text x="254.8" y="386.6" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="13" fill="#b3261e" text-anchor="end" font-weight="700">1</text>
+<text x="356.5" y="313.8" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="13" fill="#b3261e" text-anchor="middle" font-weight="700">2</text>
+<text x="254.8" y="210.4" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="13" fill="#b3261e" text-anchor="end" font-weight="700">1′</text>
+<text x="354.5" y="146.2" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="13" fill="#b3261e" text-anchor="middle" font-weight="700">2′</text>
+<text x="297.8" y="361.1" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="14" fill="#2e6b30" text-anchor="start" font-weight="700">k</text>
+<text x="297.8" y="197.6" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="14" fill="#2e6b30" text-anchor="start" font-weight="700">k′</text>
+<text x="300.0" y="445.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="12.5" fill="#555" text-anchor="middle">Q 的 H 投影 = ef（铅垂面积聚）</text></svg></div></div>
+<div class="card fig"><div class="ft">图9-1　正垂面斜截圆柱</div><div class="svgbox"><svg viewBox="0 0 600 500" xmlns="http://www.w3.org/2000/svg" role="img"><polygon points="200.0,130.0 340.0,130.0 340.0,270.0 200.0,270.0" fill="none" stroke="#111" stroke-width="1.7" stroke-linejoin="round"/>
+<line x1="270.0" y1="118.0" x2="270.0" y2="282.0" stroke="#888" stroke-width="0.9" stroke-linecap="round" stroke-dasharray="12 3 2 3"/>
+<line x1="200.0" y1="190.0" x2="340.0" y2="230.0" stroke="#b3261e" stroke-width="2.2" stroke-linecap="round"/>
+<text x="344.0" y="232.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="13" fill="#b3261e" text-anchor="start" font-weight="700">Pv（积聚）</text>
+<text x="270.0" y="122.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="13" fill="#555" text-anchor="middle">主视图（V）</text>
+<circle cx="270" cy="370" r="70" fill="none" stroke="#111" stroke-width="1.7"/>
+<line x1="270.0" y1="292.0" x2="270.0" y2="448.0" stroke="#888" stroke-width="0.9" stroke-linecap="round" stroke-dasharray="12 3 2 3"/>
+<text x="270.0" y="458.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="13" fill="#555" text-anchor="middle">俯视图（H）：圆柱面积聚成圆</text>
+<polygon points="410.0,130.0 550.0,130.0 550.0,270.0 410.0,270.0" fill="none" stroke="#999" stroke-width="1.0" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<ellipse cx="480" cy="210" rx="70" ry="20" fill="none" stroke="#b3261e" stroke-width="2.2"/>
+<line x1="480.0" y1="118.0" x2="480.0" y2="282.0" stroke="#888" stroke-width="0.9" stroke-linecap="round" stroke-dasharray="12 3 2 3"/>
+<text x="480.0" y="122.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="13" fill="#b3261e" text-anchor="middle" font-weight="700">W 投影：椭圆</text>
+<text x="480.0" y="456.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="13" fill="#b3261e" text-anchor="middle">椭圆：水平半轴 = r = 70</text>
+<text x="480.0" y="474.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="13" fill="#b3261e" text-anchor="middle">竖直半轴 = r·k（k = 斜线斜率）</text>
+<line x1="340.0" y1="190.0" x2="410.0" y2="190.0" stroke="#0b5f8a" stroke-width="0.9" stroke-linecap="round" stroke-dasharray="2 3"/>
+<line x1="340.0" y1="230.0" x2="410.0" y2="230.0" stroke="#0b5f8a" stroke-width="0.9" stroke-linecap="round" stroke-dasharray="2 3"/>
+<text x="375.0" y="184.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="11.5" fill="#0b5f8a" text-anchor="middle">高平齐</text></svg></div></div>
+<div class="card fig"><div class="ft">图10-1　两圆柱正交相贯</div><div class="svgbox"><svg viewBox="0 0 620 500" xmlns="http://www.w3.org/2000/svg" role="img"><polygon points="210.0,170.0 410.0,170.0 410.0,290.0 210.0,290.0" fill="none" stroke="#111" stroke-width="1.7" stroke-linejoin="round"/>
+<polygon points="280.0,110.0 340.0,110.0 340.0,290.0 280.0,290.0" fill="none" stroke="#111" stroke-width="1.7" stroke-linejoin="round"/>
+<path d="M280,170 Q310,216 340,170" fill="none" stroke="#b3261e" stroke-width="2.4"/>
+<path d="M280,178 Q310,224 340,178" fill="none" stroke="#b3261e" stroke-width="1.2" stroke-dasharray="5 3"/>
+<text x="310.0" y="100.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="13" fill="#b3261e" text-anchor="middle" font-weight="700">主视图（V）：相贯线要画</text>
+<text x="196.0" y="176.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="12.5" fill="#b3261e" text-anchor="end">1′</text>
+<text x="344.0" y="176.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="12.5" fill="#b3261e" text-anchor="start">2′</text>
+<polygon points="210.0,350.0 410.0,350.0 410.0,470.0 210.0,470.0" fill="none" stroke="#111" stroke-width="1.5" stroke-linejoin="round"/>
+<circle cx="310" cy="410" r="30" fill="none" stroke="#2e6b30" stroke-width="2.2"/>
+<line x1="310.0" y1="340.0" x2="310.0" y2="480.0" stroke="#888" stroke-width="0.9" stroke-linecap="round" stroke-dasharray="12 3 2 3"/>
+<text x="310.0" y="500.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="12.5" fill="#2e6b30" text-anchor="middle">俯视图（H）：相贯线与小圆柱的圆重合</text>
+<circle cx="530" cy="230" r="60" fill="none" stroke="#2e6b30" stroke-width="2.2"/>
+<line x1="530.0" y1="160.0" x2="530.0" y2="300.0" stroke="#888" stroke-width="0.9" stroke-linecap="round" stroke-dasharray="12 3 2 3"/>
+<line x1="460.0" y1="230.0" x2="600.0" y2="230.0" stroke="#888" stroke-width="0.9" stroke-linecap="round" stroke-dasharray="12 3 2 3"/>
+<text x="530.0" y="310.0" font-family="KaiTi,STKaiti,'Microsoft YaHei',serif" font-size="12.5" fill="#2e6b30" text-anchor="middle">W 投影：与大圆柱的圆重合</text>
+<line x1="410.0" y1="170.0" x2="470.0" y2="170.0" stroke="#0b5f8a" stroke-width="0.8" stroke-linecap="round" stroke-dasharray="2 3"/>
+<line x1="410.0" y1="290.0" x2="470.0" y2="290.0" stroke="#0b5f8a" stroke-width="0.8" stroke-linecap="round" stroke-dasharray="2 3"/></svg></div></div>
+</div>
+<div class="pane" id="p-cheat">
+ <h2>一页速查</h2>
+ <p class="lead">考前 10 分钟只看这一页。</p>
+ <div class="card ch"><h4>三等规律</h4><p>长对正（主视↔俯视竖线对齐）、高平齐（主视↔左视横线对齐）、宽相等（俯视深度＝左视宽度，用 45° 线搬）</p></div>
+<div class="card ch"><h4>点的坐标</h4><p>(x,y,z) = (到 W, 到 V, 到 H) 的距离；a′(x,z)、a(x,y)、a″(y,z)</p></div>
+<div class="card ch"><h4>直线三种位置</h4><p>平行线：平行哪个面，哪个面反映实长，另两投影平行轴<br>垂直线：垂直哪个面，就在哪个面聚成一个点<br>一般位置：三投影都倾斜、都短于实长</p></div>
+<div class="card ch"><h4>直角三角形法</h4><p>一条直角边＝投影长，另一条＝坐标差，斜边＝实长。<br>求 α 用 H 投影配 Δz；求 β 用 V 投影配 Δy；求 γ 用 W 投影配 Δx</p></div>
+<div class="card ch"><h4>平面三种位置</h4><p>垂直面：某投影聚成一条线<br>平行面：某投影反映实形，另两投影聚成线<br>一般位置：三投影都是缩小的类似形</p></div>
+<div class="card ch"><h4>换面法</h4><p>新面⊥保留面；新面∥所求元素<br><b>新投影到新轴 = 旧投影到旧轴</b>；连线⊥新轴<br>求实长 1 次｜求垂直 2 次｜求垂直面 1 次｜求实形 2 次</p></div>
+<div class="card ch"><h4>求交点</h4><p>有积聚性直接看；没有就过直线作铅垂面／正垂面 → 求交线 → 交线与直线相交 → 判可见性</p></div>
+<div class="card ch"><h4>截交与相贯</h4><p>圆柱：⊥轴线圆／斜交椭圆／∥轴线两素线<br>圆锥：过锥顶两素线／⊥轴线圆／切全部素线椭圆／平行一素线抛物线／平行两素线双曲线<br>球：任何位置都是圆<br>相贯：先找积聚（哪个投影是圆，那个投影就白给）</p></div>
+<div class="card ch"><h4>考场 90 分钟</h4><p>0–3 通卷标记 → 3–35 做稳的 → 35–70 做半会的 → 70–85 抢分（写两步就走）→ 85–90 自检</p></div>
+</div>
+</main>
+<nav>
+ <button data-p="today" class="on"><span>◎</span>今日</button>
+ <button data-p="plan"><span>☰</span>八天</button>
+ <button data-p="quiz"><span>✎</span>题库</button>
+ <button data-p="fig"><span>⌗</span>图解</button>
+ <button data-p="cheat"><span>★</span>速查</button>
+</nav>
+<script>
+var KEY="hfgh_v1";
+var START=new Date(2026,11,1), EXAM=new Date(2026,11,9);
+var state={};
+try{ state=JSON.parse(localStorage.getItem(KEY)||"{}"); }catch(e){ state={}; }
+function save(){ try{ localStorage.setItem(KEY,JSON.stringify(state)); }catch(e){} }
+function todayIdx(){
+  var n=new Date(); var a=new Date(n.getFullYear(),n.getMonth(),n.getDate());
+  var b=new Date(START.getFullYear(),START.getMonth(),START.getDate());
+  return Math.floor((a-b)/86400000)+1;
+}
+function examLeft(){
+  var n=new Date(); var a=new Date(n.getFullYear(),n.getMonth(),n.getDate());
+  var e=new Date(EXAM.getFullYear(),EXAM.getMonth(),EXAM.getDate());
+  return Math.round((e-a)/86400000);
+}
+function refresh(){
+  var all=document.querySelectorAll('#p-plan input[type=checkbox]');
+  var done=0;
+  all.forEach(function(cb){
+    if(state[cb.dataset.k]){ cb.checked=true; done++; }
+  });
+  var pct=all.length?Math.round(done*100/all.length):0;
+  document.getElementById('bar').style.width=pct+"%";
+  document.getElementById('ptxt').textContent="总进度 "+done+" / "+all.length+" 项（"+pct+"%）";
+  var left=examLeft();
+  var t=todayIdx();
+  var el=document.getElementById('dday');
+  if(left<0) el.textContent="考试已过";
+  else if(left===0) el.textContent="今天考试 · 考前看速查";
+  else el.textContent="D"+Math.min(Math.max(t,1),8)+" · 还有 "+left+" 天";
+}
+function pickToday(){
+  var t=todayIdx();
+  var box=document.getElementById('todaybox');
+  var days=document.querySelectorAll('#p-plan .day');
+  var key="today_"+t;
+  if(t<1){ box.innerHTML='<div class="card"><p>还没到开始日（12/01）。这里先给你看 D1。</p></div>'; t=1; }
+  if(t>8){ t=8; }
+  var target=null;
+  days.forEach(function(d){ if(parseInt(d.dataset.day,10)===t) target=d; });
+  if(target){ var c=target.cloneNode(true); c.classList.add('todaycard');
+    c.querySelectorAll('[id]').forEach(function(n){ n.removeAttribute('id'); });
+    c.querySelectorAll('label[for]').forEach(function(n){ n.removeAttribute('for'); });
+    box.appendChild(c); bindBox(box); }
+}
+function bindBox(root){
+  root.querySelectorAll('input[type=checkbox]').forEach(function(cb){
+    cb.checked=!!state[cb.dataset.k];
+    cb.addEventListener('change',function(){
+      if(cb.checked) state[cb.dataset.k]=1; else delete state[cb.dataset.k];
+      save(); refreshSync();
+    });
+  });
+}
+function refreshSync(){
+  var all=document.querySelectorAll('#p-plan input[type=checkbox]');
+  var done=0;
+  all.forEach(function(cb){ if(state[cb.dataset.k]){cb.checked=true;done++;} });
+  // 今日区是克隆节点，按 key 同步
+  document.querySelectorAll('.todaycard input[type=checkbox]').forEach(function(cb){
+    cb.checked=!!state[cb.dataset.k];
+  });
+  var pct=all.length?Math.round(done*100/all.length):0;
+  document.getElementById('bar').style.width=pct+"%";
+  document.getElementById('ptxt').textContent="总进度 "+done+" / "+all.length+" 项（"+pct+"%）";
+}
+document.querySelectorAll('nav button').forEach(function(b){
+  b.addEventListener('click',function(){
+    document.querySelectorAll('nav button').forEach(function(x){x.classList.remove('on');});
+    document.querySelectorAll('.pane').forEach(function(x){x.classList.remove('on');});
+    b.classList.add('on');
+    document.getElementById('p-'+b.dataset.p).classList.add('on');
+    window.scrollTo(0,0);
+  });
+});
+// 全表里的勾选
+document.querySelectorAll('#p-plan input[type=checkbox]').forEach(function(cb){
+  cb.checked=!!state[cb.dataset.k];
+  cb.addEventListener('change',function(){
+    if(cb.checked) state[cb.dataset.k]=1; else delete state[cb.dataset.k];
+    save(); refreshSync();
+  });
+});
+pickToday();
+refresh();
+refreshSync();
+</script>
+</body></html>

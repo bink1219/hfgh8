@@ -54,7 +54,13 @@ nav button.on{color:var(--ac);font-weight:700}
 .pane{display:none}
 .pane.on{display:block}
 .note{font-size:13px;color:var(--mut);margin:0 14px 8px}
-</style></head><body>
+</style><link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0f172a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="画法几何">
+<link rel="apple-touch-icon" href="icon.svg">
+</head><body>
 <header>
  <div class="hrow"><h1>画法几何 · 8 天</h1><div class="dday" id="dday">—</div></div>
  <div class="bar"><i id="bar"></i></div>
@@ -510,5 +516,13 @@ document.querySelectorAll('#p-plan input[type=checkbox]').forEach(function(cb){
 pickToday();
 refresh();
 refreshSync();
+</script>
+
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('sw.js').catch(function () {});
+  });
+}
 </script>
 </body></html>

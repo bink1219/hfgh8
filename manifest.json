@@ -1,0 +1,15 @@
+{
+  "name": "画法几何 8 天急救",
+  "short_name": "画法几何",
+  "description": "8 天把画法几何从零拉到及格：今日任务、题库、图解、速查",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}
